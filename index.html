@@ -49,10 +49,19 @@ select{height:36px;width:100%;font:15px "Mona Sans","Noto Sans TC",sans-serif;ba
 .chart{padding:14px 16px 10px}svg.c{display:block;width:100%;overflow:visible}svg.c text{font:13px "Mona Sans","Noto Sans TC",sans-serif;fill:var(--mut)}#fanR{font-size:14px;margin:8px 0 0;max-width:none}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 36px;margin-top:28px}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px 0 8px 14px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{font-weight:400;font-size:13px;color:var(--mut)}th:first-child,td:first-child{text-align:left;padding-left:0}tr.on td{font-weight:600}td.w{white-space:normal}.yr table{font-size:13px}.yr td,.yr th{padding-block:5px}
-.groups{columns:3 320px;column-gap:20px;margin-top:18px}
-details.g{break-inside:avoid;border:1px solid var(--line);border-radius:6px;margin-bottom:14px;padding:0 14px}details.g[open]{padding-bottom:6px}details.g summary{cursor:pointer;min-height:42px;padding:9px 0;font-weight:600}
-.hb{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 62px;gap:10px;align-items:center;padding:7px 0;font-size:14px;line-height:1.35}.hb .t{height:12px}.hb .t i{display:block;height:100%;background:var(--blue);border-radius:0 3px 3px 0}.hb b{text-align:right;font-weight:600}
-.pol{display:grid;grid-template-columns:24px minmax(0,1fr) 128px minmax(0,190px);gap:6px 14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.pol input[type=checkbox]{width:20px;height:20px;accent-color:var(--blue)}.pol strong,.pol b{font-weight:600}.pol .r{text-align:right;font-size:14px}.pol small{display:block;color:var(--mut);line-height:1.45}
+.bd{padding:14px 16px}.bd>:last-child{margin-bottom:0}.box+.box{margin-top:24px}.box>header{min-height:48px}
+.hd2{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:start;justify-content:space-between}
+.ask{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px 36px;margin:10px 0 24px}.ask fieldset{border:0;padding:0;margin:0}.ask legend{font-weight:600;padding:0;margin-bottom:8px}.ask p{margin:8px 0 0}.ask .sw{width:fit-content}.ask .sw button{min-height:36px;padding:0 16px;font-size:14px}
+#own{display:flex;flex-wrap:wrap;gap:0 24px}#own label{display:flex;gap:9px;align-items:center;min-height:38px;cursor:pointer}#own input{width:18px;height:18px;margin:0;accent-color:var(--blue)}
+.fd{border-top:1px solid var(--line)}.fd:first-child{border-top:0}.fd summary{display:grid;grid-template-columns:16px 150px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:46px;padding:8px 16px;cursor:pointer;list-style:none;font-size:14px}.fd summary::-webkit-details-marker{display:none}.fd summary:hover{background:var(--panel)}.fd summary b{font-weight:600;font-size:15px}.fd summary .i{color:var(--mut);transition:transform .12s}.fd[open] summary .i{transform:rotate(90deg)}.fd summary:focus-visible{outline-offset:-2px}.sv{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sn{font-size:13px;color:var(--mut);white-space:nowrap}.off summary b{font-weight:400;color:var(--mut)}
+.fb{padding:4px 16px 10px 44px}.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 48px;align-items:start}.fg label.f{grid-template-columns:minmax(0,1fr) 140px}#g,#terms{overflow:hidden;border-radius:0 0 6px 6px}
+.fd dl{padding:0 16px 14px 44px;columns:2;column-gap:48px}.fd dl>div{break-inside:avoid;padding-bottom:12px}dl dt{margin:0}
+.find input{height:34px;width:220px;max-width:100%;font:15px "Mona Sans","Noto Sans TC",sans-serif;color:inherit;background:var(--bg);border:1px solid var(--edge);border-radius:6px;padding:0 10px}.find input:focus-visible{outline:2px solid var(--blue)}
+.mr{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 24px;padding:14px 16px;border-top:1px solid var(--line)}header+.mr,.mr:first-child{border-top:0}.mr h3{margin:5px 0 0}.mr ul,.mr p{margin:0;padding-left:0;max-width:52em}.mr ul{list-style:none}.mr p{padding-top:5px}.mr .c2{columns:2;column-gap:32px;max-width:none}.mr .c2 li{break-inside:avoid;margin:0;padding:5px 0}
+#cashT .tp::after{inset:-7px 0}.tag{display:inline-block;margin-left:10px;padding:0 8px;font-size:13px;font-weight:400;border:1px solid var(--blue);color:var(--blue);border-radius:6px}.n{min-width:20px;padding:0 6px;font-size:13px;line-height:20px;text-align:center;border-radius:6px;background:var(--blue);color:light-dark(#fff,#0d1117);font-weight:600}
+#saved{width:auto;min-width:100%}#saved :is(th,td){padding:9px 16px;text-align:right;min-width:132px}#saved :is(th[scope=row],thead td){position:sticky;left:0;z-index:1;background:var(--bg);text-align:left;font-size:14px;white-space:normal}#saved thead tr :is(th[scope=col],td){background:var(--panel);vertical-align:top;color:var(--ink)}#saved thead b{font-size:15px;font-weight:600}#saved small{display:block;font-size:13px;color:var(--mut)}#saved .row{justify-content:end;flex-wrap:nowrap;margin-top:6px}#saved .row button{min-height:30px;padding:0 10px;font-size:13px}#saved .on :is(td,th){font-weight:600}#saved .sep>*{border-top:2px solid var(--line)}#saved tbody tr:last-child>*{border-bottom:0}
+.hb{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 62px;gap:10px;align-items:center;padding:7px 0;font-size:14px;line-height:1.35}.hb .t{height:12px;background:var(--panel);border-radius:0 3px 3px 0}.hb .t i{display:block;height:100%;background:var(--blue);border-radius:0 3px 3px 0}.hb b{text-align:right;font-weight:600}
+.pol{display:grid;grid-template-columns:24px minmax(0,1fr) 128px minmax(0,300px);gap:6px 20px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}.pol:first-child{border-top:0}.pol.on{box-shadow:inset 3px 0 var(--blue)}.pb{display:flex;height:8px;margin-top:6px;background:var(--panel);width:100%}.pb i{display:block}.pol input[type=checkbox]{width:20px;height:20px;accent-color:var(--blue)}.pol strong,.pol b{font-weight:600}.pol .r{text-align:right;font-size:14px}.pol small{display:block;color:var(--mut);line-height:1.45}
 .none{border:1px dashed var(--edge);border-radius:6px;padding:28px 20px;margin-top:14px}
 .tp{all:unset;box-sizing:border-box;position:relative;display:inline-grid;place-items:center;width:22px;height:22px;margin:-5px 0 -1px 3px;vertical-align:middle;border-radius:50%;color:var(--mut);cursor:pointer}.tp::after{content:"";position:absolute;inset:-7px}.tp:hover,.tp.on{color:var(--blue);background:light-dark(#ddf4ff,#12263f)}.tp:focus-visible{outline:2px solid var(--blue)}.tp .i{margin:0!important}
 #term{position:absolute;z-index:8;width:min(340px,calc(100vw - 24px));background:var(--bg);border:1px solid var(--edge);border-radius:6px;padding:12px 16px 14px;box-shadow:0 4px 12px rgba(31,35,40,.14)}.th{display:flex;gap:10px;align-items:start;justify-content:space-between}.th h3{margin:4px 0 6px}#termX{min-height:28px;width:28px;padding:0;display:grid;place-items:center;border:0;flex:none}#term p{font-size:15px;margin-bottom:8px}#term a{font-size:14px}
@@ -63,7 +72,7 @@ details.g{break-inside:avoid;border:1px solid var(--line);border-radius:6px;marg
 @media(max-width:940px) and (min-width:601px){#q{columns:2;column-gap:28px}#q label{break-inside:avoid}#q h3{column-span:all}}
 @media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}.wrap{padding-inline:16px}.res .wrap{gap:0 5px;justify-content:space-between;font-size:13px;min-height:52px;line-height:1.35}.res .mut{white-space:nowrap}.res b{display:block;margin:0;font-size:15px}.res .st{margin:0;font-size:13px}.res .st span:last-child{white-space:normal;max-width:3.2em}
 .ru{grid-template-columns:minmax(0,1fr)}.ru p{grid-column:1}.hd{display:none}.pr{grid-template-columns:16px minmax(0,1fr) auto;padding:12px 14px}.pr .ev,.pr .mo{grid-column:2/-1}.pr .as{grid-column:3;grid-row:1}.end .ev{grid-column:2}.as small{display:inline;font-weight:400;font-size:13px;color:var(--mut);margin-right:6px}.yr{padding-left:14px;padding-right:14px}
-.pol{grid-template-columns:24px minmax(0,1fr) 118px}.pol .r{grid-column:2/-1;text-align:left}.hb{grid-template-columns:minmax(0,9em) minmax(0,1fr) 54px}.box>header{padding-inline:14px}}
+.pol{grid-template-columns:24px minmax(0,1fr) 112px;gap:8px 10px;padding-inline:14px}.pol .r{grid-column:2/-1;text-align:left}.ask,.fg,.mr{grid-template-columns:minmax(0,1fr)}.fd dl,.mr .c2{columns:1}.fd summary{grid-template-columns:16px minmax(0,1fr) auto;gap:2px 10px;padding-inline:14px}.sv{grid-column:2/-1;grid-row:2}.fb,.fd dl{padding-inline:14px}.mr{padding-inline:14px}#own{display:block}#own label{min-height:44px}#saved :is(th,td){min-width:122px;padding-inline:12px}#saved :is(th[scope=row],thead td){min-width:104px;width:104px}#saved .row button{min-height:44px}.find,.find input{width:100%}.find input{height:44px;font-size:16px}.tag{margin-left:5px;padding:0 5px}#cashT :is(th,td){padding-left:8px}#cashT th{white-space:normal}.hb{grid-template-columns:minmax(0,9em) minmax(0,1fr) 54px}.box>header{padding-inline:14px}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}*{transition:none!important}}
 </style></head><body>
 <header class="top"><div class="wrap"><strong>退休試算</strong><span id="msg" role="status"></span><button id="copy" disabled>複製結果</button><button class="p" id="keep" disabled>儲存方案</button></div></header>
@@ -84,43 +93,38 @@ details.g{break-inside:avoid;border:1px solid var(--line);border-radius:6px;marg
 <div class="two"><section><h3>假設猜錯會怎樣<span data-b="pt"></span></h3><table id="sens" data-c></table><p class="sm mut" style="margin-top:8px">每列只改寫明的條件。通膨提高時，投資報酬沒有跟著提高，所以那兩列偏悲觀。</p></section>
 <section><h3 id="gapT">可以調整的空間</h3><table id="lev" data-c></table><p class="sm mut" id="gapP" style="margin-top:8px"></p></section></div></div></div></section>
 
-<section role="tabpanel" id="conditions" aria-labelledby="t-conditions" tabindex="-1" hidden><h2>完整條件</h2><p class="mut">改任何一格，全站會重新計算並存在這個瀏覽器。</p><p class="mut">只填和你有關的，其他維持預設就好。勞保和勞退的數字可以到勞保局查：<a href="https://www.bli.gov.tw/0019436.html">查詢方式</a>。</p>
-<div class="row"><button data-pre="low">報酬設保守</button><button data-pre="mid">報酬設中性</button><button data-pre="hist">報酬設歷史平均</button><span data-b="preset"></span><button id="undo">復原上一步</button><button id="reset">全部還原範例</button></div>
-<div class="groups" id="g"></div></section>
+<section role="tabpanel" id="conditions" aria-labelledby="t-conditions" tabindex="-1" hidden><div class="hd2"><div><h2>完整條件</h2><p class="mut">只看和你有關的，其他維持預設就好。改任何一格，全站會重新計算並存在這個瀏覽器。</p></div><div class="row"><button id="undo">復原上一步</button><button id="reset">全部還原範例</button></div></div>
+<div class="ask"><fieldset><legend>你有這些情況嗎？</legend><div id="own"></div><p class="sm mut">有就勾選，會打開要填的欄位。取消勾選會把那一組的金額和人數改成 0。</p></fieldset>
+<div><h3>股市未來會有多好？<span data-b="preset"></span></h3><div class="sw" role="group" aria-label="報酬假設"><button data-pre="low" aria-pressed="false">保守</button><button data-pre="mid" aria-pressed="false">中性</button><button data-pre="hist" aria-pressed="false">歷史平均</button></div><p class="sm mut">一次改好台股、美股和勞退的報酬。不確定就選中性。</p></div></div>
+<div class="box set"><header><h2>所有欄位</h2><a class="sm" href="https://www.bli.gov.tw/0019436.html">去勞保局查勞保和勞退</a><button id="gAll">全部展開</button></header><div id="g"></div></div></section>
 
-<section role="tabpanel" id="crash" aria-labelledby="t-crash" tabindex="-1" hidden><h2 id="crT">股災時留多少現金</h2><p id="crP" data-c>計算中</p>
-<div class="two"><div><h3>不同現金比例的成功機率<span data-b="strat"></span></h3><div class="scroll"><table id="cashT" data-c></table></div><p class="sm mut" style="margin-top:10px">差 1 個百分點以內可視為沒有差別。「分批進場」的優勢來自歷史上大跌後常反彈，未來不一定重演；現金越多，平常的報酬也越低。</p></div>
-<div><h3>退休那年剛好遇到歷史重演<span data-b="replay"></span></h3><div id="rep" data-c></div><p class="sm mut" style="margin-top:10px">從該年起依序套用真實的台美股、匯率與通膨起伏，長期平均仍以你填的報酬為準。走到 2025 年後接回 1988 年。</p></div></div>
-<h3 style="margin-top:28px">加權指數每年漲跌，1988 到 2025<span data-b="taiex"></span></h3><svg class="c" id="hist" height="250" role="img" aria-label="加權指數歷年漲跌"></svg>
-<p class="sm mut" style="margin-top:8px"><span id="hN"></span> 補充現況：加權指數 2026 年 12 月 24 日為 37,271 點，比 9 月底的 47,940 點低約 22%。</p></section>
+<section role="tabpanel" id="crash" aria-labelledby="t-crash" tabindex="-1" hidden><h2>剛退休就遇到股災，撐得住嗎？</h2><p id="repS" data-c>計算中</p>
+<div class="box"><header><h2>退休那年剛好遇到歷史重演<span data-b="replay"></span></h2></header><div class="bd"><div id="rep" data-c></div><p class="sm mut" style="margin-top:10px">從該年起依序套用真實的台美股、匯率與通膨起伏，長期平均仍以你填的報酬為準。走到 2025 年後接回 1988 年。</p></div></div>
+<h2 id="crT" style="margin-top:36px">股災時留多少現金</h2><p id="crP" data-c>計算中</p>
+<div class="box"><header><h2>不同現金比例的成功機率<span data-b="strat"></span></h2><a class="sm" href="#conditions" data-open="現金與股災策略">改我的現金比例</a></header><div class="bd"><div class="scroll"><table id="cashT" data-c></table></div><p class="sm mut" style="margin-top:10px">差 1 個百分點以內可視為沒有差別。「分批進場」的優勢來自歷史上大跌後常反彈，未來不一定重演；現金越多，平常的報酬也越低。</p></div></div>
+<h2 style="margin-top:36px">股災多久來一次？</h2><p id="hN"></p>
+<div class="box"><header><h2>加權指數每年漲跌，1988 到 2025<span data-b="taiex"></span></h2></header><div class="bd"><svg class="c" id="hist" height="250" role="img" aria-label="加權指數歷年漲跌，紅色是全年跌超過 20% 的年份"></svg>
+<p class="sm mut" style="margin-top:8px">補充現況：加權指數 2026 年 12 月 24 日為 37,271 點，比 9 月底的 47,940 點低約 22%。</p></div></div></section>
 
-<section role="tabpanel" id="policy" aria-labelledby="t-policy" tabindex="-1" hidden><h2>政策改變會差多少</h2><p class="mut">政策無法預測，所以做成開關。右側是單獨發生時，成功機率的變化；勾選後會套用到全站。</p><div id="pol"></div></section>
+<section role="tabpanel" id="policy" aria-labelledby="t-policy" tabindex="-1" hidden><h2>政策改變會差多少</h2><p id="polM" data-c>計算中</p>
+<div class="box"><header><h2>可能的改變</h2><span class="sm mut" id="polS"></span></header><div id="pol"></div></div><p class="sm mut" style="margin-top:10px">政策無法預測，所以做成開關。每一列是只發生這一項時，成功機率的變化；勾選後會套用到全站。</p></section>
 
-<section role="tabpanel" id="plans" aria-labelledby="t-plans" tabindex="-1" hidden><h2>比較方案</h2><p class="mut">把目前條件存下來，改數字後再存一次，就能並排比較。最多 4 個。</p><div class="none" id="noPlan"><h3>還沒有儲存的方案</h3><p class="mut">先存下目前的條件，再改退休年齡或每月投資，存成第二個方案來比較。</p><button class="p" id="keep2" disabled>儲存方案</button></div><div class="scroll"><table id="saved"></table></div></section>
+<section role="tabpanel" id="plans" aria-labelledby="t-plans" tabindex="-1" hidden><h2>比較方案</h2><p class="mut">把目前條件存下來，改數字後再存一次，就能並排比較。最多 4 個。</p><div class="none" id="noPlan"><h3>還沒有儲存的方案</h3><p class="mut">先存下目前的條件，再改退休年齡或每月投資，存成第二個方案來比較。</p><button class="p" id="keep2" disabled>儲存方案</button></div><div class="box" id="planB" hidden><div class="scroll" tabindex="0" role="region" aria-label="方案比較表"><table id="saved"></table></div></div><p class="sm mut" id="planN" style="margin-top:10px" hidden>「目前」是你現在填的條件。下半部只列出彼此不同的條件。</p></section>
 
-<section role="tabpanel" id="method" aria-labelledby="t-method" tabindex="-1" hidden>
-<h2>名詞解釋</h2><p class="mut">和各處的小燈泡是同一份內容。</p><div class="groups" id="terms" style="margin:12px 0 28px"></div><h2>算法與限制</h2><div class="two"><div><h3>怎麼算</h3><ul>
-<li>「成功」是指錢能撐到規劃的歲數，並留下你設定的金額。「預計」是中位數，有一半機會比它少，所以就算高於「需要」，成功機率也不會是 100%。</li>
-<li>勞退專戶另外計算，請不要重複算進現有資產。股息算在總報酬裡，存摺只是把它分出來，不會重複計算。</li>
-<li>退休存摺用平均報酬算一條路，全部是今日幣值；成功機率、需要與預計則來自 5,000 種未來。</li>
-<li>用 1988 到 2025 年的台股、美股、匯率與通膨，每次抽連續 5 年拼成 5,000 種未來。股災的頻率與連續性因此來自歷史。</li>
-<li>長期平均報酬由你設定，歷史只提供起伏。歷史含息年化約為台股 9.8%、標普 500 指數 11.5%（美元）；預設 7% 與 8% 是刻意打折。</li>
-<li>台股 2003 年底到 2025 年底含息年化 11.49%。更早沒有含息指數，股息以每年 1.5% 估計。</li>
-<li>5,000 種未來讓亂數造成的誤差降到約 1%。但歷史只有 38 年，這個限制無法靠增加次數補足，所以標題用區間：低的一端是報酬各高 1 個百分點，高的一端是各低 1 個百分點。</li>
-<li>需要金額是讓成功機率達到你設定門檻的最低資產，含預備金，不含勞退專戶。</li>
-<li>勞保取兩式較高者：平均投保薪資 × 年資 × 1.55%，或 × 0.775% 加 3,000 元；提早或延後每年減增 4%，最多 20%。</li>
-<li>國民年金以月投保金額 21,103 元計算；有勞保年金者只用 B 式。勞退月領利率以 1.1473% 計。</li>
-<li>股利在合併計稅（8.5% 抵減，上限 8 萬）與 28% 分開計稅中取較低者；美股股息先扣 30%；補充保費 2.11%。</li></ul></div>
-<div><h3>沒算進去的</h3><ul>
-<li>每年一步，看不到年中急跌，大跌幅度會比每日資料小。</li>
-<li>夫妻假設同時退休，且都活到規劃終點。</li>
-<li>不含證券交易稅、最低稅負制、遺產稅、軍公教與其他國家退休金。</li>
-<li>勞退最低保證收益、勞保請領後再就業等細節未納入。</li>
-<li>租金假設租給個人，所以現行制度下不扣補充保費；所得以租金 57% 計。</li>
-<li>長照預設為一定會發生。衛福部調查的失能率，85 到 89 歲約 49%，90 歲以上約 73%，所以預設偏保守；費用是概估。</li>
-<li>長照扣除額 18 萬元沒有套用排富條件；70 歲以上免稅額加成也沒有計入。</li></ul>
-<p><strong>這是情境試算，適合比較方向，不要只憑這裡的數字決定退休。</strong>請領與報稅前請以主管機關公告為準。</p></div></div>
-<h3 style="margin-top:20px">資料來源（查閱日 2026 年 12 月 24 日）</h3><p class="sm" id="src" style="max-width:none"></p></section></main>
+<section role="tabpanel" id="method" aria-labelledby="t-method" tabindex="-1" hidden><h2>算法與來源</h2><p><strong>這是情境試算，適合比較方向，不要只憑這裡的數字決定退休。</strong>請領與報稅前請以主管機關公告為準。</p>
+<div class="box"><header><h2>名詞解釋</h2><label class="find"><span class="sr">找名詞</span><input id="tq" type="search" placeholder="找名詞，例如 勞退" autocomplete="off"></label></header><div id="terms"></div><p class="bd mut" id="tNo" role="status" hidden></p></div>
+<div class="box"><header><h2>怎麼算</h2></header>
+<div class="mr"><h3>成功機率與金額</h3><ul><li>「成功」是指錢能撐到規劃的歲數，並留下你設定的金額。「預計」是中位數，有一半機會比它少，所以就算高於「需要」，成功機率也不會是 100%。</li><li>退休存摺用平均報酬算一條路，全部是今日幣值；成功機率、需要與預計則來自 5,000 種未來。</li><li>需要金額是讓成功機率達到你設定門檻的最低資產，含預備金，不含勞退專戶。</li></ul></div>
+<div class="mr"><h3>歷史資料與報酬</h3><ul><li>用 1988 到 2025 年的台股、美股、匯率與通膨，每次抽連續 5 年拼成 5,000 種未來。股災的頻率與連續性因此來自歷史。</li><li>長期平均報酬由你設定，歷史只提供起伏。歷史含息年化約為台股 9.8%、標普 500 指數 11.5%（美元）；預設 7% 與 8% 是刻意打折。</li><li>台股 2003 年底到 2025 年底含息年化 11.49%。更早沒有含息指數，股息以每年 1.5% 估計。</li><li>5,000 種未來讓亂數造成的誤差降到約 1%。但歷史只有 38 年，這個限制無法靠增加次數補足，所以標題用區間：低的一端是報酬各高 1 個百分點，高的一端是各低 1 個百分點。</li></ul></div>
+<div class="mr"><h3>股息與稅</h3><ul><li>股利在合併計稅（8.5% 抵減，上限 8 萬）與 28% 分開計稅中取較低者；美股股息先扣 30%；補充保費 2.11%。</li></ul></div>
+<div class="mr"><h3>勞保、國保與勞退</h3><ul><li>勞保取兩式較高者：平均投保薪資 × 年資 × 1.55%，或 × 0.775% 加 3,000 元；提早或延後每年減增 4%，最多 20%。</li><li>國民年金以月投保金額 21,103 元計算；有勞保年金者只用 B 式。勞退月領利率以 1.1473% 計。</li><li>勞退專戶另外計算，請不要重複算進現有資產。股息算在總報酬裡，存摺只是把它分出來，不會重複計算。</li></ul></div>
+</div>
+<div class="box"><header><h2>沒算進去的</h2></header>
+<div class="mr"><h3>市場與家庭</h3><ul><li>每年一步，看不到年中急跌，大跌幅度會比每日資料小。</li><li>夫妻假設同時退休，且都活到規劃終點。</li></ul></div>
+<div class="mr"><h3>稅、退休金與租金</h3><ul><li>不含證券交易稅、最低稅負制、遺產稅、軍公教與其他國家退休金。</li><li>勞退最低保證收益、勞保請領後再就業等細節未納入。</li><li>租金假設租給個人，所以現行制度下不扣補充保費；所得以租金 57% 計。</li></ul></div>
+<div class="mr"><h3>長照</h3><ul><li>長照預設為一定會發生。衛福部調查的失能率，85 到 89 歲約 49%，90 歲以上約 73%，所以預設偏保守；費用是概估。</li><li>長照扣除額 18 萬元沒有套用排富條件；70 歲以上免稅額加成也沒有計入。</li></ul></div>
+</div>
+<div class="box"><header><h2>資料來源</h2><span class="sm mut">查閱日 2026 年 12 月 24 日</span></header><div id="src"></div></div></section></main>
 <div id="term" role="dialog" aria-labelledby="termT" aria-describedby="termP" hidden><div class="th"><h3 id="termT"></h3><button id="termX" aria-label="關閉"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div><p id="termP"></p><a href="#method">看全部名詞</a></div>
 <div id="tip"></div>
 <script>
@@ -266,39 +270,53 @@ const G=[
 ['q','',[['age','目前年齡','歲',35,18,90],['ret','退休年齡','歲',62,30,90],['assets','現有投資資產','萬',150,0,1e5,'股票、ETF、基金與存款'],['save','每月可投資金額','元',20000,0,1e7,'定期定額，不含租金與勞退自提'],['spend','退休後每月生活費','元',40000,0,1e7,'今日幣值，全家合計'],['target','希望的成功機率','%',85,50,99]]],
 ['two','',[['couple','家庭狀況','s',0,[['0','單身'],['1','夫妻']]],['sAge','配偶年齡','歲',35,18,90],['salary','目前月薪','元',60000,0,1e7],['sSalary','配偶月薪','元',0,0,1e7],['labSal','勞保平均投保薪資','元',45800,0,45800,'最高 60 個月平均，上限 45,800'],['labYears','已有勞保年資','年',10,0,50],['sLabSal','配偶投保薪資','元',45800,0,45800],['sLabYears','配偶勞保年資','年',8,0,50],['pen','勞退專戶累積','萬',40,0,1e4],['sPen','配偶勞退累積','萬',0,0,1e4],['emergency','緊急預備金','萬',30,0,1e4,'另外存放、不投資，最後才動用']]],
 ['key','',[['rTw','台股含息年報酬','%',7,-5,20,'1988 到 2025 年約 9.8%，預設打折'],['rUs','美股含息年報酬（美元）','%',8,-5,20,'同期約 11.5%，預設打折'],['inf','每年通膨','%',2,-1,15,'同期平均約 1.7%'],['ltcY','長照年數','年',7,0,30,'假設一定會發生，從 85 歲開始；填 0 表示不計'],['ltc','長照每月費用','元',45000,0,1e6,'每人，今日幣值；重度約 3 到 6 萬']]],
-['個人與家庭','',[['end','規劃到幾歲','歲',95,60,110],['goal','退休金的用法','s',0,[['0','可以花完'],['1','保留退休時的本金']]],['legacy','至少留下','萬',0,0,1e5,'選「可以花完」時適用，今日幣值'],['kid','撫養子女每月','元',0,0,1e6,'退休前視為已從可投資金額扣除'],['kids','子女人數','人',0,0,10],['kidY','子女還要養幾年','年',0,0,40],['par','奉養父母每月','元',0,0,1e6],['pars','父母人數','人',0,0,4],['parY','父母還要養幾年','年',0,0,50]]],
+['個人與家庭','',[['end','規劃到幾歲','歲',95,60,110],['goal','退休金的用法','s',0,[['0','可以花完'],['1','保留退休時的本金']]],['legacy','至少留下','萬',0,0,1e5,'選「可以花完」時適用，今日幣值']]],
 ['薪資與儲蓄','',[['wageG','薪資與投資金額年成長','%',2,-5,15]]],
 ['股票、ETF 與股息','',[['us','美股占股票比例','%',40,0,100],['fx','美元對台幣每年變動','%',0,-5,5],['yTw','台股殖利率','%',3.5,0,12,'高股息 ETF 可調高；總報酬不變'],['yUs','美股殖利率','%',1.3,0,12],['divOut','退休前的股息','s',0,[['0','再投入'],['1','領出花用']]],['divN','每年領息筆數','筆',8,1,100,'單筆達 2 萬元才扣補充保費'],['feeTw','台股 ETF 內扣費用','%',.4,0,3],['feeUs','美股 ETF 內扣費用','%',.2,0,3]]],
 ['現金與股災策略','',[['cash','平常現金比例','%',10,0,90],['strat','現金怎麼用','s',1,[['1','股災分批進場'],['0','固定比例再平衡']]],['d1','跌多少投入第一份','%',20,5,80,'現金分三份，回到接近前高才補回'],['d2','跌多少投入第二份','%',30,5,85],['d3','跌多少投入第三份','%',40,5,90],['rCash','現金利率','%',1.5,0,10]]],
 ['勞保與國民年金','',[['labClaim','勞保請領年齡','歲',65,60,70],['npYears','已有國保年資','年',0,0,40],['npJoin','退休到 65 歲改保國保','s',1,[['1','是'],['0','否']]],['capG','投保薪資上限年成長','%',1,0,5],['sLabClaim','配偶請領年齡','歲',65,60,70],['sNpYears','配偶國保年資','年',0,0,40]]],
 ['勞退新制','',[['penSelf','自提比例','%',0,0,6],['rPen','勞退基金年報酬','%',4.5,0,12,'2013 年起年化 7.94%，預設打折'],['penMode','60 歲後怎麼領','s',0,[['0','一次領出再投資'],['1','月領']]],['penLife','月領年數','年',24,5,40],['sPenSelf','配偶自提比例','%',0,0,6]]],
-['租金與房產','',[['rent','每月租金收入','元',0,0,1e7],['vac','空置率','%',8,0,100],['rentCost','修繕、稅費占租金','%',15,0,100],['rentG','租金年漲幅','%',1.5,-5,10],['rentLoan','出租房每月房貸','元',0,0,1e7],['rentLoanY','出租房貸剩餘','年',0,0,40],['prop','出租房市值','萬',0,0,1e6],['propG','房價年漲幅','%',2,-10,15],['sellAge','幾歲賣掉','歲',0,0,110,'填 0 表示不賣'],['sellCost','賣房稅費與成本','%',8,0,50]]],
+['醫療與長照細項','',[['medical','退休後醫療與保險每月','元',4000,0,1e6,'今日幣值，全家合計'],['medX','醫療比通膨多漲','%',1.5,0,10],['ltcAge','長照開始年齡','歲',85,50,110,'假設從這個年齡開始需要長照'],['ltcIns','長照險每月理賠','元',0,0,1e6]]],
+['子女與父母','',[['kid','撫養子女每月','元',0,0,1e6,'退休前視為已從可投資金額扣除'],['kids','子女人數','人',0,0,10],['kidY','子女還要養幾年','年',0,0,40],['par','奉養父母每月','元',0,0,1e6],['pars','父母人數','人',0,0,4],['parY','父母還要養幾年','年',0,0,50]]],
 ['房貸與其他負債','',[['homeLoan','自住房貸每月','元',0,0,1e7,'退休前視為已從可投資金額扣除'],['homeLoanY','自住房貸剩餘','年',0,0,40],['debt','其他貸款每月','元',0,0,1e7],['debtY','其他貸款剩餘','年',0,0,40],['freed','負擔結束後轉投資','%',0,0,100,'貸款或撫養結束後省下的錢，拿多少比例投資']]],
-['醫療與長照細項','',[['medical','退休後醫療與保險每月','元',4000,0,1e6,'今日幣值，全家合計'],['medX','醫療比通膨多漲','%',1.5,0,10],['ltcAge','長照開始年齡','歲',85,50,110,'假設從這個年齡開始需要長照'],['ltcIns','長照險每月理賠','元',0,0,1e6]]]];
+['租金與房產','',[['rent','每月租金收入','元',0,0,1e7],['vac','空置率','%',8,0,100],['rentCost','修繕、稅費占租金','%',15,0,100],['rentG','租金年漲幅','%',1.5,-5,10],['rentLoan','出租房每月房貸','元',0,0,1e7],['rentLoanY','出租房貸剩餘','年',0,0,40],['prop','出租房市值','萬',0,0,1e6],['propG','房價年漲幅','%',2,-10,15],['sellAge','幾歲賣掉','歲',0,0,110,'填 0 表示不賣'],['sellCost','賣房稅費與成本','%',8,0,50]]]];
 const POL=[['polCutOn','勞保年金減額','2031 年起打折。精算推估基金約 2031 年用罄','polCut','%',20,0,100],['polAgeOn','勞保請領年齡再延後','從 65 歲往後延，提早領的減額也跟著變多','polAge','歲',2,0,5],['polTaxOn','投資與租金稅負提高','所得稅增加的比例','polTax','%',20,0,200],['polNhiOn','補充保費改年度結算','股利、利息、租金全年合計滿 2 萬元就收 2.11%。2025 年提出後暫緩'],['polInfOn','通膨長期偏高','每年通膨再加','polInf','%',1,0,10]];
 const F={},DEF={polCutYr:2031};
 for(const[,,a]of G)for(const f of a){F[f[0]]=f;DEF[f[0]]=f[3]}
 for(const p of POL){DEF[p[0]]=0;if(p[3]){F[p[3]]=[p[3],p[1],p[4],p[5],p[6],p[7]];DEF[p[3]]=p[5]}}
 let S={...DEF},saved=[],undo=[],last=null;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const load=d=>{if(!d||typeof d!=='object')return;for(const k in DEF)if(d.S&&isFinite(d.S[k])&&d.S[k]!==null)S[k]=+d.S[k];if(Array.isArray(d.saved))saved=d.saved.slice(0,4);if(Array.isArray(d.seen))d.seen.forEach(k=>CORE.includes(k)&&seen.add(k));for(const k of CORE)if(S[k]!==DEF[k])seen.add(k)};
+const load=d=>{if(!d||typeof d!=='object')return;for(const k in DEF)if(d.S&&isFinite(d.S[k])&&d.S[k]!==null)S[k]=+d.S[k];if(Array.isArray(d.saved))saved=d.saved.slice(0,4);if(Array.isArray(d.seen))d.seen.forEach(k=>CORE.includes(k)&&seen.add(k));for(const k of CORE)if(S[k]!==DEF[k])seen.add(k);if(Array.isArray(d.own))d.own.forEach(k=>OWN.some(o=>o[0]===k)&&own.add(k))};
 const inp=f=>f[2]==='s'?`<select id="${f[0]}" aria-label="${f[1]}">${f[4].map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select>`:`<div class="in"><input id="${f[0]}" type="text" inputmode="decimal" autocomplete="off" aria-label="${f[1]}"><span>${f[2]==='萬'?'萬元':f[2]}</span></div>`;
 // 前兩步的數字一開始是範例。seen 記住使用者改過或按了「照用」的欄位
 const MOVED={'個人與家庭':'單身或夫妻、配偶年齡','薪資與儲蓄':'月薪與緊急預備金','股票、ETF 與股息':'台股與美股報酬','勞保與國民年金':'投保薪資與勞保年資','勞退新制':'勞退專戶累積','醫療與長照細項':'長照年數與每月費用'};
 const CORE=[...G[0][2],...G[1][2]].map(f=>f[0]),SP=new Set(['sAge','sSalary','sLabSal','sLabYears','sPen','sLabClaim','sNpYears','sPenSelf']);
-let seen=new Set(),dirty=false;
+// 不是每個人都有的三組：沒勾選就收起來，但隨時能打開。第三項是「有」的判斷欄位，取消勾選時歸零
+const OWN=[['子女與父母','有小孩或父母要養',['kid','kids','par','pars']],['房貸與其他負債','有房貸或其他貸款',['homeLoan','debt']],['租金與房產','有房子出租',['rent','rentLoan','prop']]];
+let seen=new Set(),own=new Set(),dirty=false;
+const has=o=>own.has(o[0])||o[2].some(k=>S[k]!=0);
 const pending=()=>CORE.filter(k=>!seen.has(k)&&(S.couple==1||!SP.has(k)));
-const past=()=>({S:{...S},seen:[...seen]}),back=()=>{const o=undo.pop();S=o.S;seen=new Set(o.seen);show();go()};
+const past=()=>({S:{...S},seen:[...seen],own:[...own]}),back=()=>{const o=undo.pop();S=o.S;seen=new Set(o.seen);own=new Set(o.own);show();go()};
 const STEPB=i=>`<div class="row stepb"><button type="button" class="p" data-go hidden>更新結果</button>${i<2?`<button type="button" data-rest="${i}"></button>`:''}</div>`;
 function marks(){
  const pe=pending(),n=pe.length;
  for(const k of CORE)$(k).closest('label').classList.toggle('isx',pe.includes(k));
  for(const b of document.querySelectorAll('[data-rest]')){const m=pe.filter(k=>G[b.dataset.rest][2].some(f=>f[0]===k)).length;b.hidden=!m;b.textContent=`其餘 ${m} 格照用範例`}
  for(const e of document.querySelectorAll('#q label,#g label')){const c=e.querySelector('input,select');if(c&&SP.has(c.id))e.hidden=S.couple!=1}
+ groups();
  $('demo').hidden=!n;$('demoT').textContent=n===CORE.filter(k=>S.couple==1||!SP.has(k)).length?'這是範例的結果，還不是你的。填完前兩步，就能看到自己的。':`還有 ${n} 格是範例數字，所以結果還不完全是你的。`;$('fill').textContent=n>=12?'填我的數字':'填下一格';
  $('condS').textContent=n?`還有 ${n} 格是範例`:`${S.age} 歲，${S.ret} 歲退休，每月投資 ${(+S.save).toLocaleString()} 元`;
  $('labHint').hidden=!(S.salary>0&&S.labSal>S.salary*1.06);
  for(const b of document.querySelectorAll('[data-go]'))b.hidden=!dirty}
+const val=(k,s=S)=>{const f=F[k];return !f?(s[k]?'開':'關'):f[2]==='s'?f[4].find(o=>o[0]==s[k])?.[1]??'':(+s[k]).toLocaleString('en-US',{maximumFractionDigits:3})+(/^[%]$/.test(f[2])?'%':' '+(f[2]==='萬'?'萬元':f[2]))};
+// 收合時也看得到目前填了什麼
+function groups(){
+ for(const d of document.querySelectorAll('#g details')){const g=G.find(x=>x[0]===d.dataset.g),o=OWN.find(x=>x[0]===g[0]),fs=g[2].filter(f=>S.couple==1||!SP.has(f[0])),ch=fs.filter(f=>S[f[0]]!==DEF[f[0]]),off=o&&!has(o);
+  d.classList.toggle('off',!!off);d.querySelector('.sv').textContent=off?'沒有勾選，不用填':o&&!ch.length?'還沒填':(o?ch:fs).slice(0,3).map(f=>`${f[1]} ${val(f[0])}`).join('、')+((o?ch:fs).length>3?'等':'');d.querySelector('.sn').textContent=ch.length?`已改 ${ch.length} 格`:''}
+ OWN.forEach((o,i)=>$('own'+i).checked=has(o));
+ for(const b of document.querySelectorAll('[data-pre]'))b.setAttribute('aria-pressed',Object.entries(PRE[b.dataset.pre]).every(([k,v])=>S[k]===v));
+ const n=POL.filter(p=>S[p[0]]).length;$('polN').hidden=!n;$('polN').textContent=n;$('polN').setAttribute('aria-label',`已套用 ${n} 項`);$('polS').textContent=n?`目前套用 ${n} 項，全站的結果都已包含。`:'目前都沒有套用。';
+ for(const p of POL)$(p[0]).closest('.pol').classList.toggle('on',!!S[p[0]])}
 // 填前兩步時先不算，離開表單或按「更新結果」才一起算
 function hold(){dirty=true;job++;store();busy(true);$('spin').hidden=true;$('err').hidden=true;$('state').textContent='等你填完';document.querySelectorAll('[data-c],#pol .r').forEach(e=>e.classList.add('stale'));marks()}
 const fld=f=>`<label class="f"><span>${f[1]}${bulb(f[0])}</span>${inp(f)}${(f[2]==='s'?f[5]:f[6])?`<i>${f[2]==='s'?f[5]:f[6]}</i>`:''}${CORE.includes(f[0])?`<button type="button" class="ex" data-ex="${f[0]}" aria-label="${f[1]}目前是範例，照用這個數字">範例，照用</button>`:''}${f[0]==='labSal'?'<i class="er" id="labHint" hidden>比你的月薪高不少，請再確認。填太高會高估勞保年金。</i>':''}</label>`;
@@ -373,10 +391,13 @@ function openTerm(b){const k=b.dataset.tip,g=$('term');if(!g.hidden&&tipBy===k)r
 function tab(id,focus){closeTerm();if(!TABS.some(t=>t[0]===id))id='overview';for(const[t]of TABS){const b=$('t-'+t),on=t===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$(t).hidden=!on;if(on){const bar=$('tabs');bar.scrollLeft=Math.max(0,b.offsetLeft-bar.offsetLeft-60);if(focus)b.focus({preventScroll:true})}}fan();hist()}
 const goTab=(id,f)=>{if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);const y=document.querySelector('.top').offsetHeight;if(scrollY>y)scrollTo(0,y);tab(id,f)};
 function build(){
- $('tabs').innerHTML=TABS.map(t=>`<button role="tab" id="t-${t[0]}" aria-controls="${t[0]}">${icon(t[2])}${t[1]}</button>`).join('');
+ $('tabs').innerHTML=TABS.map(t=>`<button role="tab" id="t-${t[0]}" aria-controls="${t[0]}">${icon(t[2])}${t[1]}${t[0]==='policy'?'<span class="n" id="polN" hidden></span>':''}</button>`).join('');
  $('q').innerHTML='<h3>第一步：先填這 6 格</h3>'+G[0][2].map(fld).join('')+STEPB(0)+'<h3>第二步：你的家庭、薪水和退休金</h3><p class="sm mut">沒有的就填 0。房貸、小孩和父母在<a href="#conditions">完整條件</a>填。</p>'+G[1][2].map(fld).join('')+STEPB(1)+'<h3>影響最大的 5 個假設</h3><p class="sm mut">不確定可以先不改，已放入預設值。</p>'+G[2][2].map(fld).join('')+STEPB(2);
- $('terms').innerHTML=TERMS.map(([n,a])=>`<details class="g"><summary>${n}</summary><dl>${a.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl></details>`).join('');for(const e of document.querySelectorAll('[data-b]'))e.innerHTML=bulb(e.dataset.b);
- $('g').innerHTML=G.slice(3).map((g,i)=>`<details class="g" ${i<3?'open':''}><summary>${g[0]}</summary><div>${MOVED[g[0]]?`<p class="sm mut" style="margin:0 0 10px">${MOVED[g[0]]}在<a href="#overview">總覽</a>填。</p>`:''}${g[2].map(fld).join('')}</div></details>`).join('');
+ $('terms').innerHTML=TERMS.map(([n,a])=>`<details class="fd"><summary>${CHEV}<b>${n}</b><span class="sv">${a.slice(0,4).map(x=>x[0]).join('、')}${a.length>4?'等':''}</span><span class="sn">${a.length} 個</span></summary><dl>${a.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl></details>`).join('');for(const e of document.querySelectorAll('[data-b]'))e.innerHTML=bulb(e.dataset.b);
+ $('own').innerHTML=OWN.map((o,i)=>`<label><input type="checkbox" id="own${i}">${o[1]}</label>`).join('');
+ $('g').innerHTML=G.slice(3).map(g=>`<details class="fd" data-g="${g[0]}"><summary>${CHEV}<b>${g[0]}</b><span class="sv"></span><span class="sn"></span></summary><div class="fb">${MOVED[g[0]]?`<p class="sm mut">${MOVED[g[0]]}在<a href="#overview">總覽</a>填。</p>`:''}<div class="fg">${g[2].map(fld).join('')}</div></div></details>`).join('');
+ OWN.forEach((o,i)=>$('own'+i).addEventListener('change',e=>{const on=e.target.checked,d=document.querySelector(`#g [data-g="${o[0]}"]`),ch=o[2].filter(k=>S[k]!=0);undo.push(past());d.open=on;if(on){own.add(o[0]);store();marks();return}
+  own.delete(o[0]);if(ch.length){for(const k of ch)S[k]=0;$('msg').textContent=`已把「${o[0]}」改成 0，可按復原上一步。`;show();go()}else{store();marks()}}));
  $('pol').innerHTML=POL.map(p=>`<div class="pol"><input type="checkbox" id="${p[0]}"><label for="${p[0]}"><strong>${p[1]}</strong>${bulb(p[0])}<small>${p[2]}</small></label>${p[3]?inp(F[p[3]]):'<span></span>'}<div class="r" id="${p[0]}R"></div></div>`).join('');
  for(const k in DEF){const e=$(k);if(!e)continue;
   e.addEventListener('change',()=>{let v=e.type==='checkbox'?+e.checked:parseFloat(String(e.value).replace(/[,，\s]/g,''));const f=F[k];
@@ -406,7 +427,7 @@ function fan(){
  el.onpointermove=e=>{const i=Math.max(0,Math.min(n,Math.round((e.clientX-el.getBoundingClientRect().left-L)/(W-L-R)*n)));mark(i);tip(e,`${p.age+i} 歲\n較好的 10%：${w(b[i][2])}\n中位數：${w(b[i][1])}\n較差的 10%：${w(b[i][0])}`)};
  el.onpointerleave=()=>{$('cx')?.setAttribute('visibility','hidden');tip()}}
 function hist(){
- const el=$('hist'),W=el.clientWidth;if(!W)return;const Ht=250,L=44,B=24,T=12,mn=-60,mx=120,Y=v=>T+(Ht-T-B)*(mx-v)/(mx-mn),bw=(W-L)/NH;let g='';
+ const el=$('hist'),W=el.clientWidth;if(!W)return;const Ht=250,L=44,B=34,T=12,mn=-60,mx=120,Y=v=>T+(Ht-T-B)*(mx-v)/(mx-mn),bw=(W-L)/NH;let g='';
  for(const v of[-50,0,50,100])g+=`<line x1="${L}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v}%</text>`;
  H.forEach((r,i)=>{const v=r[1],c=v<=-20,x=L+i*bw+1,ww=Math.min(24,bw-2),h=Math.max(1,Math.abs(Y(v)-Y(0)));g+=`<rect x="${x}" y="${Math.min(Y(v),Y(0))}" width="${ww}" height="${h}" rx="${Math.min(2,ww/3)}" fill="var(${c?'--red':'--grey'})"/>`;
   if(c&&bw>24)g+=`<text x="${x+ww/2}" y="${Y(v)+15}" text-anchor="middle">${Math.round(v)}</text>`;if(r[0]%5===0)g+=`<text x="${x+ww/2}" y="${Ht-4}" text-anchor="middle">${r[0]}</text>`});
@@ -450,8 +471,16 @@ function ledger(){
  $('cl').innerHTML=CC.filter(c=>used[c[0]]).map(c=>`<span><i ${fill(c[0])}></i>${c[1]}${bulb({lab:'labAnn',nat:'npYears',div:'yTw',pan:'pen',prin:'sell'}[c[0]])}</span>`).join('')+`<button id="all">${st.every(x=>opened.has(p.age+x.t))?'全部收合':'全部展開'}</button>`;
  const R=p.ret-p.age,av=routes[0].tr[R],mid=last.r.ret;
  $('bookN').textContent=(p.emergency>0?`一開始的 ${w(tr[0])}包含 ${w(p.emergency)}預備金。`:'')+(sc?'「條件變差」是股票報酬各低 1 個百分點、通膨高 1 個百分點。':'「平均」每年都用你填的報酬與通膨，沒有漲跌起伏，所以看不到股災。')+(!sc&&R>0&&Math.abs(av/mid-1)>.02?`${p.ret} 歲時存摺是 ${w(av)}，上面的中位數是 ${about(mid)}：上面來自 5,000 種有漲跌的未來${p.cash>0&&p.strat==1&&mid>av?'，留的現金能在股災時低價買進':''}。`:'')}
-function table(){$('noPlan').hidden=saved.length>0;$('saved').innerHTML=saved.length?'<tr><th>方案</th><th>退休</th><th>需要</th><th>預計</th><th>成功機率</th><th></th></tr>'+saved.map((s,i)=>`<tr><td>${esc(s.n)}${s.ex>0?`<br><small class="mut">含 ${+s.ex} 格範例</small>`:''}</td><td>${+s.ret} 歲</td><td>${esc(s.need)}</td><td>${esc(s.have)}</td><td>${esc(s.suc)}</td><td><button class="g" data-use="${i}">套用</button> <button class="g" data-del="${i}">刪除</button></td></tr>`).join(''):''}
-const store=()=>{const d={S,saved,seen:[...seen]};try{localStorage.setItem(KEY,JSON.stringify(d));$('noSave').hidden=true}catch{$('noSave').hidden=false}self.claude?.hot?.snapshot(()=>({S,saved,seen:[...seen]}))};
+// 每欄一個方案，先列結果，再列彼此不同的條件
+function table(){
+ const any=saved.length>0,fo=$('saved').contains(document.activeElement)?document.activeElement.dataset:null;$('noPlan').hidden=any;$('planB').hidden=$('planN').hidden=!any;if(!any){$('saved').innerHTML='';return}
+ const tx=i=>$(i).classList.contains('stale')?'計算中':$(i).textContent.replace('約 ',''),cols=[{n:'目前',S,need:tx('need'),have:tx('have'),suc:tx('suc'),low:tx('low'),ex:pending().length},...saved],
+  sv=c=>({...DEF,...c.S}),row=(n,f,c='')=>`<tr class="${c}"><th scope="row">${n}</th>${cols.map(x=>`<td>${f(x)}</td>`).join('')}</tr>`,
+  fix=['ret','assets','save','spend'],cp=cols.some(c=>sv(c).couple==1),df=Object.keys(DEF).filter(k=>k!=='polCutYr'&&!fix.includes(k)&&(cp||!SP.has(k))&&new Set(cols.map(c=>+sv(c)[k])).size>1),name=k=>F[k]&&!POL.some(p=>p[3]===k)?F[k][1]:POL.filter(p=>p[0]===k||p[3]===k).map(p=>p[1]+(p[3]===k?'幅度':''))[0];
+ $('saved').innerHTML=`<thead><tr><td></td>${cols.map((c,i)=>`<th scope="col"><b>${esc(c.n)}</b>${c.ex>0?`<small>含 ${+c.ex} 格範例</small>`:''}${i?`<span class="row"><button data-use="${i-1}" aria-label="套用${esc(c.n)}">套用</button><button data-del="${i-1}" aria-label="刪除${esc(c.n)}">刪除</button></span>`:'<small>現在填的</small>'}</th>`).join('')}</tr></thead><tbody>`+
+  row('成功機率',c=>esc(c.suc),'on')+row('條件變差時',c=>esc(c.low??'沒有記錄'))+row('需要',c=>esc(c.need))+row('預計會有',c=>esc(c.have))+fix.map((k,i)=>row(F[k][1],c=>esc(val(k,sv(c))),i?'':'sep')).join('')+df.map((k,i)=>row(name(k),c=>esc(val(k,sv(c))),i?'':'sep')).join('')+'</tbody>';
+ if(fo){const k=fo.use!==undefined?'use':'del';($('saved').querySelector(`[data-${k}="${fo[k]}"]`)||$('t-plans')).focus({preventScroll:true})}}
+const store=()=>{const d={S,saved,seen:[...seen],own:[...own]};try{localStorage.setItem(KEY,JSON.stringify(d));$('noSave').hidden=true}catch{$('noSave').hidden=false}self.claude?.hot?.snapshot(()=>({S,saved,seen:[...seen],own:[...own]}))};
 const wait=()=>new Promise(r=>setTimeout(r));let job=0;
 const N=5000,N0=400,STOP={};
 const about=v=>{const a=Math.abs(v);return w(a>=1e8?v:a>=1e6?Math.round(v/1e5)*1e5:v)};
@@ -495,9 +524,9 @@ async function calc(id){
  SC.push(['條件變差：報酬各低 1 點，通膨高 1 點',rough(p)]);
  const out=SC.map(()=>[]),L=SC.length-1,draw=()=>{$('sens').innerHTML='<tr><th>情況</th><th>需要</th><th>成功機率</th></tr>'+SC.map((x,i)=>`<tr class="${i?'':'on'}"><td class="w">${x[0]}</td><td>${out[i].length<2?'計算中':out[i][1]==null?'無法達成':about(out[i][1])}</td><td>${out[i].length?pc(out[i][0]):''}</td></tr>`).join('')};
  // 壞消息先算，和主要機率一起出現
- low=rate(rough(p),P);out[L]=[low];$('low').textContent=pc(low);out[0]=[r.rate];say();$('low').textContent=sho(low);ruler();draw();fresh('low','say','ruler','sens');await tick();step();
+ low=rate(rough(p),P);out[L]=[low];$('low').textContent=pc(low);out[0]=[r.rate];say();$('low').textContent=sho(low);table();ruler();draw();fresh('low','say','ruler','sens');await tick();step();
  need=await needOf(p,P,P0,tick);got=true;last={p,r,need};out[0]=[r.rate,need];
- $('need').textContent=need==null?'無法達成':'約 '+about(need);fresh('need');fan();ruler();say();draw();step();
+ $('need').textContent=need==null?'無法達成':'約 '+about(need);fresh('need');table();fan();ruler();say();draw();step();
  for(const i of[1,2]){const q={...p,...SC[i][1]};out[i]=[rate(q,P),await needOf(q,P,P0,tick)];draw()}
  lo=out[1][1];hi=out[2][1];
  $('title').textContent=need==null?'這組條件很難達到目標機率':`${when}退休，大約需要 ${lo==null?about(need):hi==null?about(lo)+'以上':about(lo)+'到 '+about(hi)}`;fresh('title');ruler();step();
@@ -522,12 +551,14 @@ async function calc(id){
  const rows=[];for(const c of[0,.1,.2,.3,.4,.5]){await tick();const a=full({...p,cash:c,strat:1},P);await tick();rows.push({c,a,b:c?rate({...p,cash:c,strat:0},P):a.rate})}
  const best=Math.max(...rows.map(x=>x.a.rate)),near=rows.filter(x=>x.a.rate>=best-.0101),l0=near[0],h0=near[near.length-1],f0=rows[0].b,f5=rows[5].b;
  $('crP').textContent=`${l0===h0?`分批進場時，${pc(l0.c)} 現金的成功機率最高`:`分批進場時，現金 ${pc(l0.c)} 到 ${pc(h0.c)} 的成功機率幾乎一樣高`}，比完全不留現金${best-f0<.005?'沒有明顯較好':`多約 ${((best-f0)*100).toFixed(1)} 個百分點`}。${f0-f5>=.02?`如果跌了也不進場，固定留 50% 現金會比不留少約 ${Math.round((f0-f5)*100)} 個百分點。`:''}這是試算比較，不是建議比例。`;
- $("cashT").innerHTML='<tr><th>現金</th><th>分批進場</th><th>固定比例</th><th>期末中位數'+bulb('endMid')+'</th></tr>'+rows.map(x=>`<tr><td>${pc(x.c)}</td><td>${(x.a.rate*100).toFixed(1)}%</td><td>${(x.b*100).toFixed(1)}%</td><td>${about(x.a.endMid)}</td></tr>`).join('');
+ $("cashT").innerHTML='<tr><th>現金</th><th>分批進場</th><th>固定比例</th><th>期末中位數'+bulb('endMid')+'</th></tr>'+rows.map(x=>`<tr class="${Math.abs(x.c-p.cash)<1e-9?'on':''}"><td>${pc(x.c)}${Math.abs(x.c-p.cash)<1e-9?'<span class="tag">目前</span>':''}</td><td>${(x.a.rate*100).toFixed(1)}%</td><td>${(x.b*100).toFixed(1)}%</td><td>${about(x.a.endMid)}</td></tr>`).join('');
  const RP=[[1990,'1990 台股泡沫破裂'],[1995,'1995 台海危機'],[2000,'2000 網路泡沫'],[2008,'2008 金融海嘯'],[2022,'2022 升息下跌']].map(([y,n])=>[n,simulate(p,replayPath(T,p.ret-p.age,y))]);
+ {const bad=RP.filter(x=>x[1].fail>=0),k=RP.length-bad.length;$('repS').textContent=(bad.length?k?`${RP.length} 次歷史股災裡，有 ${k} 次錢能用到 ${p.end} 歲。`:`${RP.length} 次歷史股災，錢都用不到 ${p.end} 歲。`:`${RP.length} 次歷史股災重演，錢都能用到 ${p.end} 歲。`)+bad.map(([n,x])=>`遇到 ${n}，會在 ${p.age+x.fail} 歲用完。`).join('')+'這是用你目前的條件重跑，不代表未來會一樣。'}
  $('rep').innerHTML=RP.map(([n,x])=>{const a=x.fail<0?p.end:p.age+x.fail;return`<div class="hb"><span>${n}</span><div class="t"><i style="width:${Math.max(1,(a-p.ret)/(p.end-p.ret)*100)}%;${x.fail<0?'':'background:var(--red)'}"></i></div><b>${x.fail<0?'撐得住':a+' 歲'}</b></div>`}).join('')+`<p class="sm mut" style="margin:6px 0 0">長條從 ${p.ret} 歲畫到 ${p.end} 歲；紅色標出錢用完的年齡。</p>`;
- fresh('crP','cashT','rep');step();
- const off=Object.fromEntries(POL.map(x=>[x[0],0])),b0=rate({...p,...off},P);
- for(const x of POL){await tick();const v=rate({...p,...off,[x[0]]:1},P),d=(v-b0)*100;$(x[0]+'R').innerHTML=`<b>${pc(b0)} 變 ${pc(v)}</b><br><span class="mut">${Math.abs(d)>=.5?`${d>0?'增加':'減少'} ${Math.abs(d).toFixed(1)} 個百分點`:'幾乎沒有影響'}</span>`;fresh(x[0]+'R')}
+ fresh('crP','cashT','rep','repS');step();
+ const off=Object.fromEntries(POL.map(x=>[x[0],0])),b0=rate({...p,...off},P),ds=[];
+ for(const x of POL){await tick();const v=rate({...p,...off,[x[0]]:1},P),d=(v-b0)*100;f1=pc(b0)===pc(v)&&Math.abs(d)>=.5?q=>(q*100).toFixed(1)+'%':pc;ds.push([d,x[1],f1(b0),f1(v)]);$(x[0]+'R').innerHTML=`<span><b>${f1(b0)} 變 ${f1(v)}</b><br><span class="mut">${Math.abs(d)>=.5?`${d>0?'增加':'減少'} ${Math.abs(d).toFixed(1)} 個百分點`:'幾乎沒有影響'}</span></span><span class="pb" aria-hidden="true"><i style="width:${Math.min(b0,v)*100}%;background:var(--blue)"></i>${d<-.05?`<i style="width:${-d}%" class="gap"></i>`:''}</span>`;fresh(x[0]+'R')}
+ const m=ds.sort((a,b)=>a[0]-b[0])[0];$('polM').textContent=m[0]>-.5?'這幾項單獨發生時，成功機率都幾乎不變。':`影響最大的是「${m[1]}」：成功機率從 ${m[2]} 降到 ${m[3]}。`;fresh('polM');
 }
 const set=(o,sn)=>{undo.push(past());if(sn)seen=new Set(sn);Object.assign(S,o);show();go()};
 const PRE={low:{rTw:5,rUs:6,rPen:3},mid:{rTw:7,rUs:8,rPen:4.5},hist:{rTw:9.8,rUs:11.5,rPen:7.9}};
@@ -537,7 +568,7 @@ document.addEventListener('click',e=>{const tp=e.target.closest('.tp');if(tp){e.
  if(e.target.closest('#fill')){$('cond').open=true;nx();return}
  const xb=e.target.closest('[data-ex],[data-rest]');if(xb){e.preventDefault();const d=xb.dataset,ks=d.ex?[d.ex]:pending().filter(k=>G[d.rest][2].some(f=>f[0]===k));undo.push(past());ks.forEach(k=>seen.add(k));store();marks();const q=pending()[0];if(q)document.querySelector(`[data-ex="${q}"]`).focus();else (document.querySelector('[data-go]:not([hidden])')||$('t-overview')).focus({preventScroll:true});return}
  if(e.target.closest('[data-go]')){go();if(innerWidth<941){$('cond').open=false;$('title').scrollIntoView({block:'start'})}$('t-overview').focus({preventScroll:true});return}
- const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();goTab(a.hash.slice(1),true);closeTerm();return}
+ const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();goTab(a.hash.slice(1),true);closeTerm();if(a.dataset.open){const d=document.querySelector(`#g [data-g="${a.dataset.open}"]`);d.open=true;d.scrollIntoView({block:'start'});d.querySelector('summary').focus({preventScroll:true})}return}
  const rw=e.target.closest('#book .pr:not(.end)');if(rw){const x=rw.querySelector('button'),k=+x.dataset.row,on=!opened.has(k);on?opened.add(k):opened.delete(k);x.setAttribute('aria-expanded',on);rw.nextElementSibling.hidden=!on;$('all').textContent=[...$('book').querySelectorAll('[data-row]')].every(q=>opened.has(+q.dataset.row))?'全部收合':'全部展開';return}
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.pre)set(PRE[d.pre]);
@@ -545,22 +576,27 @@ document.addEventListener('click',e=>{const tp=e.target.closest('.tp');if(tp){e.
  if(d.sc){sc=+d.sc;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);ledger()}
  if(d.vw){for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);const f=d.vw==='1';$('vBook').hidden=$('bookN').hidden=f;$('vFan').hidden=!f;$('swS').hidden=$('lowB').hidden=f;fan()}
  if(b.id==='all'&&routes){const a=stages(routes[sc]).map(x=>routes[sc].p.age+x.t),full=a.every(x=>opened.has(x));a.forEach(x=>full?opened.delete(x):opened.add(x));ledger();$('all').focus()}
+ if(b.id==='gAll'){const a=[...document.querySelectorAll('#g details')],o=!a.every(x=>x.open);a.forEach(x=>x.open=o)}
  if(b.id==='retry')go();
  if((b.id==='undo'||b.id==='undo2')&&undo.length)back();
- if(b.id==='reset')set({...DEF},[]);
+ if(b.id==='reset'){undo.push(past());own.clear();S={...DEF};seen=new Set();show();go()}
  if((b.id==='keep'||b.id==='keep2')&&last){if(saved.length>=4){$('msg').textContent='已有 4 個方案，請先刪除一個。';return}
-  let k=1;while(saved.some(x=>x.n==='方案 '+k))k++;saved.push({n:'方案 '+k,ret:last.p.ret,need:$('need').textContent.replace('約 ',''),have:$('have').textContent.replace('約 ',''),suc:$('suc').textContent,S:{...S},seen:[...seen],ex:pending().length});$('msg').textContent='已儲存到方案比較。';table();store()}
+  let k=1;while(saved.some(x=>x.n==='方案 '+k))k++;saved.push({n:'方案 '+k,ret:last.p.ret,need:$('need').textContent.replace('約 ',''),have:$('have').textContent.replace('約 ',''),suc:$('suc').textContent,low:$('low').textContent,S:{...S},seen:[...seen],ex:pending().length});$('msg').textContent='已儲存到方案比較。';table();store()}
  if(d.use)set(Object.fromEntries(Object.keys(DEF).filter(k=>isFinite(saved[d.use].S?.[k])).map(k=>[k,+saved[d.use].S[k]])),saved[d.use].seen||CORE.filter(k=>saved[d.use].S?.[k]!==DEF[k]));
  if(d.del){saved.splice(d.del,1);table();store()}
  if(b.id==='copy'&&last)navigator.clipboard.writeText(`${$('title').textContent}\n${pending().length?`（注意：還有 ${pending().length} 格是範例數字：${pending().map(k=>F[k][1]).join('、')}）\n`:''}${last.said}\n預計資產（中位數）：${$('have').textContent}\n每月投資 ${yuan(last.p.save)}，退休後每月 ${yuan(last.p.spend)}，通膨 ${S.inf}%，台股 ${S.rTw}%、美股 ${S.rUs}%\n情境試算，非投資建議。`).then(()=>$('msg').textContent='已複製。',()=>$('msg').textContent='瀏覽器不允許複製。')});
-const crash=H.filter(r=>r[1]<=-20);$('hN').textContent=`紅色是全年跌超過 20% 的年份，38 年中有 ${crash.length} 次，平均約 ${(NH/crash.length).toFixed(1)} 年一次（不含股息）。`;
-$('src').innerHTML=[['勞動基金績效','https://havocfuture.tw/labor-pension-fund-track'],['勞保年金公式（勞保局）','https://www.bli.gov.tw/0019825.html'],['勞保請領年齡（勞保局）','https://www.bli.gov.tw/0102677.html'],['2027 年勞保投保薪資級距（勞保局）','https://www.bli.gov.tw/Files/26684'],['2027 年勞退提繳級距（勞保局）','https://www.bli.gov.tw/Files/26719'],['勞退月領利率（勞保局）','https://www.bli.gov.tw/0018437.html'],['國民年金給付（勞保局）','https://www.bli.gov.tw/0014336.html'],['國民年金費率（勞保局）','https://www.bli.gov.tw/0104629.html'],['國民年金給付（衛福部）','https://mohw.gov.tw/cp-16-84487-1.html'],['2026 年免稅額與扣除額（財政部）','https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=34b463dc8f1b49f29d440d92a6fd5139'],['2027 年免稅額與級距不調整（財政部）','https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=96d53b8c8d8b4d16954e5d2ffb460107'],['所得稅級距金額（媒體）','https://health.tvbs.com.tw/life/359279'],['補充保費（健保署）','https://www.nhi.gov.tw/ch/dl-10392-b1d1f21fddd64fa6ba3391b3c661db65-1.pdf'],['補充保費改制現況（非官方）','https://www.clause.tw/articles/nhi-supplementary-premium-2026'],['失能率（衛福部長照 3.0 核定本）','https://www.dietitians.org.tw/filecenter/UserFiles/files/%E9%95%B7%E7%85%A7%E5%8D%81%E5%B9%B4%E8%A8%88%E7%95%AB3_0(115-124%E5%B9%B4)%E6%A0%B8%E5%AE%9A%E6%9C%AC.pdf'],['勞保精算報告（中央社）','https://www.cna.com.tw/news/ahel/202501210090.aspx'],['歷年通膨','https://macro.ayskilllab.com/inflation-history'],['加權指數早期年度收盤','https://en.wikipedia.org/wiki/TAIEX'],['台股含息報酬','https://opkevin.cc/reasonable-annual-return-rate/'],['長照費用','https://www.ctbc-retirement.com/article/555'],['匯率資料','https://github.com/datasets/exchange-rates']].map(x=>`<a href="${x[1]}">${x[0]}</a>`).join('、')+'。指數資料另取自 Yahoo Finance。';
+const crash=H.filter(r=>r[1]<=-20);$('hN').textContent=`過去 38 年中，加權指數全年跌超過 20% 的有 ${crash.length} 次，平均約 ${(NH/crash.length).toFixed(1)} 年一次（不含股息）。圖中紅色就是這些年份。`;
+const SRC=[['勞動基金績效','https://havocfuture.tw/labor-pension-fund-track'],['勞保年金公式（勞保局）','https://www.bli.gov.tw/0019825.html'],['勞保請領年齡（勞保局）','https://www.bli.gov.tw/0102677.html'],['2027 年勞保投保薪資級距（勞保局）','https://www.bli.gov.tw/Files/26684'],['2027 年勞退提繳級距（勞保局）','https://www.bli.gov.tw/Files/26719'],['勞退月領利率（勞保局）','https://www.bli.gov.tw/0018437.html'],['國民年金給付（勞保局）','https://www.bli.gov.tw/0014336.html'],['國民年金費率（勞保局）','https://www.bli.gov.tw/0104629.html'],['國民年金給付（衛福部）','https://mohw.gov.tw/cp-16-84487-1.html'],['2026 年免稅額與扣除額（財政部）','https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=34b463dc8f1b49f29d440d92a6fd5139'],['2027 年免稅額與級距不調整（財政部）','https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=96d53b8c8d8b4d16954e5d2ffb460107'],['所得稅級距金額（媒體）','https://health.tvbs.com.tw/life/359279'],['補充保費（健保署）','https://www.nhi.gov.tw/ch/dl-10392-b1d1f21fddd64fa6ba3391b3c661db65-1.pdf'],['補充保費改制現況（非官方）','https://www.clause.tw/articles/nhi-supplementary-premium-2026'],['失能率（衛福部長照 3.0 核定本）','https://www.dietitians.org.tw/filecenter/UserFiles/files/%E9%95%B7%E7%85%A7%E5%8D%81%E5%B9%B4%E8%A8%88%E7%95%AB3_0(115-124%E5%B9%B4)%E6%A0%B8%E5%AE%9A%E6%9C%AC.pdf'],['勞保精算報告（中央社）','https://www.cna.com.tw/news/ahel/202501210090.aspx'],['歷年通膨','https://macro.ayskilllab.com/inflation-history'],['加權指數早期年度收盤','https://en.wikipedia.org/wiki/TAIEX'],['台股含息報酬','https://opkevin.cc/reasonable-annual-return-rate/'],['長照費用','https://www.ctbc-retirement.com/article/555'],['匯率資料','https://github.com/datasets/exchange-rates']];
+{const gov=SRC.filter(x=>/\.gov\.tw$/.test(new URL(x[1]).hostname)),li=a=>a.map(x=>`<li><a href="${x[1]}">${x[0]}</a></li>`).join('');
+ $('src').innerHTML=`<div class="mr"><h3>主管機關網站</h3><ul class="c2">${li(gov)}</ul></div><div class="mr"><h3>媒體與其他網站</h3><ul class="c2">${li(SRC.filter(x=>!gov.includes(x)))}</ul></div><div class="mr"><h3>指數資料</h3><p>另取自 Yahoo Finance。</p></div>`}
 build();
 $('tabs').addEventListener('keydown',e=>{const i=TABS.findIndex(t=>$(t[0]).hidden===false),n=TABS.length,j={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];if(j===undefined)return;e.preventDefault();goTab(TABS[j][0],true)});
 addEventListener('hashchange',()=>tab(location.hash.slice(1)));
 const mq=matchMedia('(min-width:941px)'),fold=()=>{$('cond').open=mq.matches};mq.addEventListener('change',fold);fold();
 $('q').addEventListener('focusout',e=>{if(dirty&&!$('q').contains(e.relatedTarget)&&!$('term').contains(e.relatedTarget)&&document.hasFocus())setTimeout(()=>{if(dirty&&!$('q').contains(document.activeElement))go()},150)});
 document.addEventListener('click',e=>{if(dirty&&!e.target.closest('#q,#term,#demo'))go()});
+$('g').addEventListener('toggle',()=>{$('gAll').textContent=[...document.querySelectorAll('#g details')].every(x=>x.open)?'全部收合':'全部展開'},true);
+$('tq').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let n=0;for(const d of document.querySelectorAll('#terms details')){let m=0;for(const x of d.querySelectorAll('dl>div')){const hit=!q||x.textContent.toLowerCase().includes(q);x.hidden=!hit;m+=hit}d.hidden=!m;d.open=!!q&&m>0;n+=m}$('tNo').hidden=!q;$('tNo').textContent=n?`找到 ${n} 個名詞。`:'找不到這個名詞，換個說法試試。'});
 $('q').addEventListener('input',()=>{for(const b of document.querySelectorAll('[data-go]'))b.hidden=false});
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.target.blur()}});
 const start=d=>{try{load(JSON.parse(localStorage.getItem(KEY)))}catch{}load(d);show();table();tab(location.hash.slice(1));go()};
