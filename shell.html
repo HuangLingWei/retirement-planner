@@ -61,14 +61,14 @@ details.g{break-inside:avoid;border:1px solid var(--line);border-radius:6px;marg
 #tip{position:fixed;pointer-events:none;background:#1f2328;color:#fff;border:1px solid #3d444d;border-radius:6px;font-size:13px;line-height:1.5;padding:8px 10px;z-index:9;white-space:pre;display:none}
 @media(max-width:940px){.ov{display:block}.cond{border:1px solid var(--edge);border-radius:6px;margin:4px 0 22px}.cond summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;padding:8px 14px;cursor:pointer;list-style:none;font-weight:600}.cond summary::-webkit-details-marker{display:none}.cond summary small{display:block;font-weight:400;color:var(--mut)}.cond[open] summary .i{transform:rotate(180deg)}.cond>div{padding:6px 14px 8px}.in,select{height:44px}.in input,select{font-size:16px}button{min-height:44px}.sw button{min-height:38px}.isx .ex{min-height:36px}.pr>button{position:relative}.pr>button::after{content:"";position:absolute;inset:-14px}}
 @media(max-width:940px) and (min-width:601px){#q{columns:2;column-gap:28px}#q label{break-inside:avoid}#q h3{column-span:all}}
-@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}.wrap{padding-inline:16px}.res .wrap{gap:0 12px;justify-content:space-between;font-size:13px;min-height:52px;line-height:1.35}.res b{display:block;margin:0;font-size:15px}.res .st{margin:0;font-size:13px}.res .st span:last-child{white-space:normal;max-width:3.2em}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}.wrap{padding-inline:16px}.res .wrap{gap:0 5px;justify-content:space-between;font-size:13px;min-height:52px;line-height:1.35}.res .mut{white-space:nowrap}.res b{display:block;margin:0;font-size:15px}.res .st{margin:0;font-size:13px}.res .st span:last-child{white-space:normal;max-width:3.2em}
 .ru{grid-template-columns:minmax(0,1fr)}.ru p{grid-column:1}.hd{display:none}.pr{grid-template-columns:16px minmax(0,1fr) auto;padding:12px 14px}.pr .ev,.pr .mo{grid-column:2/-1}.pr .as{grid-column:3;grid-row:1}.end .ev{grid-column:2}.as small{display:inline;font-weight:400;font-size:13px;color:var(--mut);margin-right:6px}.yr{padding-left:14px;padding-right:14px}
 .pol{grid-template-columns:24px minmax(0,1fr) 118px}.pol .r{grid-column:2/-1;text-align:left}.hb{grid-template-columns:minmax(0,9em) minmax(0,1fr) 54px}.box>header{padding-inline:14px}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}*{transition:none!important}}
 </style></head><body>
 <header class="top"><div class="wrap"><strong>退休試算</strong><span id="msg" role="status"></span><button id="copy" disabled>複製結果</button><button class="p" id="keep" disabled>儲存方案</button></div></header>
 <div class="nav"><div class="wrap" role="tablist" aria-label="頁面" id="tabs"></div>
-<div class="res"><div class="wrap"><div><span class="mut">需要</span><b id="need" data-c>計算中</b></div><div><span class="mut">預計</span><b id="have" data-c>…</b></div><div><span class="mut">成功機率</span><b id="suc" data-c>…</b></div><div><span class="mut">不順時</span><b id="low" data-c>…</b></div><div class="st"><span class="spin" id="spin"></span><span id="state">計算中</span></div></div></div></div>
+<div class="res"><div class="wrap"><div><span class="mut">需要</span><b id="need" data-c>計算中</b></div><div><span class="mut">預計</span><b id="have" data-c>…</b></div><div><span class="mut">成功機率</span><b id="suc" data-c>…</b></div><div><span class="mut">條件變差</span><b id="low" data-c>…</b></div><div class="st"><span class="spin" id="spin"></span><span id="state">計算中</span></div></div></div></div>
 <span class="sr" role="status" id="live"></span>
 <main class="wrap">
 <div class="err" id="err" role="alert" hidden><h2>這組條件算不出結果</h2><p id="errP"></p><div class="row"><button class="p" id="retry">重新計算</button><button id="undo2">復原上一步</button></div></div>
@@ -77,7 +77,7 @@ details.g{break-inside:avoid;border:1px solid var(--line);border-radius:6px;marg
 <section role="tabpanel" id="overview" aria-labelledby="t-overview" tabindex="-1"><div class="ov">
 <div class="hero"><div class="demo dm" id="demo" hidden><span id="demoT"></span><button id="fill">填我的數字</button></div><h1 id="title" data-c>退休需要多少錢</h1><ul class="say" id="say" data-c><li><span></span><span class="mut">正在模擬 5,000 種未來，約需 10 秒。</span></li></ul><div id="ruler" data-c></div></div>
 <details class="cond" id="cond"><summary><span>你的條件<small id="condS"></small></span><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary><div><p class="sm mut">看不懂的詞，點旁邊的小燈泡<span data-b="real"></span>就有白話解釋。</p><div id="q"></div><a href="#conditions">查看全部條件</a></div></details>
-<div class="more"><div class="box"><header><h2>退休存摺<span data-b="book"></span></h2><div class="sw" id="swS" role="group" aria-label="存摺情境"><button data-sc="0" aria-pressed="true">平均</button><button data-sc="1" aria-pressed="false">不順</button></div><span data-b="low" id="lowB"></span><div class="sw" role="group" aria-label="顯示方式"><button data-vw="0" aria-pressed="true">存摺</button><button data-vw="1" aria-pressed="false">走勢圖</button></div></header>
+<div class="more"><div class="box"><header><h2>退休存摺<span data-b="book"></span></h2><div class="sw" id="swS" role="group" aria-label="存摺情境"><button data-sc="0" aria-pressed="true">平均</button><button data-sc="1" aria-pressed="false">條件變差</button></div><span data-b="low" id="lowB"></span><div class="sw" role="group" aria-label="顯示方式"><button data-vw="0" aria-pressed="true">存摺</button><button data-vw="1" aria-pressed="false">走勢圖</button></div></header>
 <div id="vBook"><div class="pr hd"><span></span><span>年齡</span><span>這段期間</span><span>期初每月（今日幣值）<span data-b="real"></span></span><span class="as" style="font-weight:400">期初資產</span></div><div id="book" data-c><div class="wait"><span class="spin"></span>正在計算每一年的收支</div></div><div class="leg" id="cl"></div></div>
 <div id="vFan" class="chart" hidden><svg class="c" id="fan" height="320" tabindex="0" role="img" aria-label="各年齡資產走勢，可用左右方向鍵逐年查看" data-c></svg><p id="fanR" aria-live="polite"></p><p class="sm mut" style="margin:4px 0 6px;max-width:none">線是中位數，色帶是 5,000 種未來的中間八成。金額已扣除通膨，不含尚未領取的勞退專戶。<span data-b="fan"></span></p></div></div>
 <p class="sm mut" id="bookN" style="margin:10px 0 0;max-width:none"></p>
@@ -171,7 +171,7 @@ function marks(){
 function hold(){dirty=true;job++;store();busy(true);$('spin').hidden=true;$('err').hidden=true;$('state').textContent='等你填完';document.querySelectorAll('[data-c],#pol .r').forEach(e=>e.classList.add('stale'));marks()}
 const fld=f=>`<label class="f"><span>${f[1]}${bulb(f[0])}</span>${inp(f)}${(f[2]==='s'?f[5]:f[6])?`<i>${f[2]==='s'?f[5]:f[6]}</i>`:''}${CORE.includes(f[0])?`<button type="button" class="ex" data-ex="${f[0]}" aria-label="${f[1]}目前是範例，照用這個數字">範例，照用</button>`:''}${f[0]==='labSal'?'<i class="er" id="labHint" hidden>比你的月薪高不少，請再確認。填太高會高估勞保年金。</i>':''}</label>`;
 const TERMS=[["看懂結果",[["成功機率","電腦用過去 38 年的漲跌，拼出 5,000 種可能的未來。88% 就是其中約 4,400 種，錢能用到你規劃的歲數。它不是保證，前提是你填的假設都差不多正確。","suc"],
-["平均與不順","「平均」是照你填的數字算。「不順」是故意把條件調差：投資每年少賺 1 個百分點（例如 7% 變 6%），物價每年多漲 1 個百分點（例如 2% 變 3%）。它不是預測，是看計畫禁不禁得起猜錯。","low"],
+["平均與條件變差","「平均」是照你填的數字算。「條件變差」是故意把條件調差：投資每年少賺 1 個百分點（例如 7% 變 6%），物價每年多漲 1 個百分點（例如 2% 變 3%）。它不是預測，是看計畫禁不禁得起猜錯。","low"],
 ["百分點","兩個百分比直接相減。7% 變成 6%，就是低 1 個百分點。","pt"],
 ["需要","退休那天要準備好的錢，讓成功機率達到你設定的目標。因為沒人知道未來報酬，所以給一個範圍：報酬好一點就少準備，差一點就多準備。","need"],
 ["預計會有、中位數","照你現在的存法，退休那天大概會有多少。中位數是把 5,000 種結果由少排到多，正中間那一個：一半比它多，一半比它少。","have"],
@@ -282,7 +282,7 @@ function hist(){
 // 顯示順序固定，讓相鄰的顏色分得開
 const CC=[['lab','勞保年金','--c1'],['nat','國民年金','--c2'],['rent','租金淨額','--c4'],['div','股息','--c5'],['pan','勞退月領','--c3'],['prin','賣出資產','--grey'],['gap','不夠的錢','']];
 const fill=k=>k==='gap'?'class="gap"':`style="background:var(${CC.find(c=>c[0]===k)[2]})"`;
-// 「不順」：報酬各低 1 個百分點、通膨高 1 個百分點
+// 「條件變差」：報酬各低 1 個百分點、通膨高 1 個百分點
 const rough=p=>({...p,rTw:p.rTw-.01,rUs:p.rUs-.01,inf:p.inf+.01});
 // 平均報酬的一條路。tr 是每年年初資產（今日幣值，扣支出之前），lg 是逐年明細（當年幣值）
 function walk(p){const lg=[],tr=[],r=simulate(p,flatPath(p.end-p.age),null,lg,tr);return{p,lg,tr,fail:r.fail}}
@@ -317,7 +317,7 @@ function ledger(){
  const rows=[...$('book').querySelectorAll('.pr:not(.end)')];rows.forEach((e,i)=>{const s=st[i],src=lg[s.t].need>0?sources(k,s.t):[];e.querySelectorAll('.b i').forEach((b,j)=>b.style.flex=src[j][1]);if(e.dataset.t){e.onpointermove=v=>v.pointerType==='mouse'&&tip(v,e.dataset.t);e.onpointerleave=()=>tip()}});
  $('cl').innerHTML=CC.filter(c=>used[c[0]]).map(c=>`<span><i ${fill(c[0])}></i>${c[1]}${bulb({lab:'labAnn',nat:'npYears',div:'yTw',pan:'pen',prin:'sell'}[c[0]])}</span>`).join('')+`<button id="all">${st.every(x=>opened.has(p.age+x.t))?'全部收合':'全部展開'}</button>`;
  const R=p.ret-p.age,av=routes[0].tr[R],mid=last.r.ret;
- $('bookN').textContent=(p.emergency>0?`一開始的 ${w(tr[0])}包含 ${w(p.emergency)}預備金。`:'')+(sc?'「不順」是股票報酬各低 1 個百分點、通膨高 1 個百分點。':'「平均」每年都用你填的報酬與通膨，沒有漲跌起伏，所以看不到股災。')+(!sc&&R>0&&Math.abs(av/mid-1)>.02?`${p.ret} 歲時存摺是 ${w(av)}，上面的中位數是 ${about(mid)}：上面來自 5,000 種有漲跌的未來${p.cash>0&&p.strat==1&&mid>av?'，留的現金能在股災時低價買進':''}。`:'')}
+ $('bookN').textContent=(p.emergency>0?`一開始的 ${w(tr[0])}包含 ${w(p.emergency)}預備金。`:'')+(sc?'「條件變差」是股票報酬各低 1 個百分點、通膨高 1 個百分點。':'「平均」每年都用你填的報酬與通膨，沒有漲跌起伏，所以看不到股災。')+(!sc&&R>0&&Math.abs(av/mid-1)>.02?`${p.ret} 歲時存摺是 ${w(av)}，上面的中位數是 ${about(mid)}：上面來自 5,000 種有漲跌的未來${p.cash>0&&p.strat==1&&mid>av?'，留的現金能在股災時低價買進':''}。`:'')}
 function table(){$('noPlan').hidden=saved.length>0;$('saved').innerHTML=saved.length?'<tr><th>方案</th><th>退休</th><th>需要</th><th>預計</th><th>成功機率</th><th></th></tr>'+saved.map((s,i)=>`<tr><td>${esc(s.n)}${s.ex>0?`<br><small class="mut">含 ${+s.ex} 格範例</small>`:''}</td><td>${+s.ret} 歲</td><td>${esc(s.need)}</td><td>${esc(s.have)}</td><td>${esc(s.suc)}</td><td><button class="g" data-use="${i}">套用</button> <button class="g" data-del="${i}">刪除</button></td></tr>`).join(''):''}
 const store=()=>{const d={S,saved,seen:[...seen]};try{localStorage.setItem(KEY,JSON.stringify(d));$('noSave').hidden=true}catch{$('noSave').hidden=false}self.claude?.hot?.snapshot(()=>({S,saved,seen:[...seen]}))};
 const wait=()=>new Promise(r=>setTimeout(r));let job=0;
@@ -353,14 +353,14 @@ async function calc(id){
  const tone=v=>v>=tg?['g',OK]:v>=tg-.10001?['a',WARN]:['r',WARN];let ltcN;
  const say=()=>{const li=(c,ic,t)=>`<li><span class="${c}">${ic}</span><span>${t}</span></li>`,[c1,i1]=tone(r.rate),[c2,i2]=low==null?[]:tone(low);
   $('say').innerHTML=li(c1,i1,`<b>假設都猜對時，成功機率 ${sho(r.rate)}</b>${bulb('suc')}，${ok?'已達到':r.rate>=tg-.03?'略低於':'還沒達到'}你設定的 ${pc(tg)}。${!ok&&need!=null&&r.ret>=need?`預計會有的 ${about(r.ret)}只是中位數，有一半機會比它少，所以就算比需要的 ${about(need)}多，還是不夠穩。`:r.failAge?`失敗的情況約在 ${Math.round(r.failAge)} 歲用完。`:''}`)+
-  (low==null?'':li(c2,i2,`<b>不順時${low<r.rate-.005?'只剩':'是'} ${sho(low)}</b>${bulb('low')}，也就是投資每年少賺 1 個百分點、物價每年多漲 1 個百分點。`))+(inv?li('mut',COIN,inv):'')+
+  (low==null?'':li(c2,i2,`<b>條件變差時${low<r.rate-.005?'只剩':'是'} ${sho(low)}</b>${bulb('low')}，也就是投資每年少賺 1 個百分點、物價每年多漲 1 個百分點。`))+(inv?li('mut',COIN,inv):'')+
   li('mut',CARE,p.ltcY<=0||p.ltc<=0?'<b>沒有算長照費用</b>，真的需要時，錢會更快用完。':p.ltc<=p.ltcIns?'<b>長照費用由你填的保險理賠支付</b>，沒有另外準備。':`<b>已經算進 ${Math.round(p.ltcY)} 年長照</b>${bulb('ltc')}，${p.couple==1?'夫妻每人':''}每月 ${yuan(p.ltc)}。${ltcN===undefined||need==null?'':ltcN==null?'':`如果都不需要長照，需要的錢會從 ${about(need)}降到 ${about(ltcN)}。`}`)};
  const ruler=()=>{const top=Math.max(1,Math.min(bd[2],3*Math.max(bd[1],hi||need||0)),hi||need||0)*1.04,x=v=>Math.min(100,v/top*100),a=lo??need,b=hi??need;
   $('ruler').innerHTML=(got?`<div class="ru"><span>需要${bulb('need')}</span><div class="t">${need==null?'':`<i style="left:${x(a)}%;width:${x(b)-x(a)}%;background:var(--ink)"></i>`}</div><p>${need==null?'這組條件下，資產再多也達不到目標機率。':`<b>約 ${about(need)}</b>${R?`，換算成 ${p.ret} 歲那年的幣值約 ${about(need*Math.pow(1+p.inf+(p.polInfOn?p.polInf:0),yrs))}`:''}。${lo!=null&&hi!=null?`投資每年多賺 1 個百分點只要 ${about(lo)}，少賺 1 個百分點要 ${about(hi)}。`:''}`}</p></div>`:'')+
   `<div class="ru"><span>預計會有${bulb('have')}</span><div class="t"><i style="left:${x(bd[0])}%;width:${x(bd[2])-x(bd[0])}%;background:var(--soft)"></i><u style="left:${x(r.ret)}%;background:var(--blue)"></u></div><p>${R?`<b>中位數 ${about(r.ret)}</b>，結果較差的 10% 低於 ${about(bd[0])}，較好的 10% 高於 ${about(bd[2])}。`:`<b>約 ${about(r.ret)}</b>，就是你現有的資產與預備金。`}${r.pen>0?`勞退約 ${about(r.pen)}另外算，不在這兩個數字裡，${p.penMode==1?'之後按月領':'領出後才加進來'}。`:''}</p></div>`};
  const SC=[['照你的假設',{}],['報酬各高 1 個百分點',{rTw:p.rTw+.01,rUs:p.rUs+.01}],['報酬各低 1 個百分點',{rTw:p.rTw-.01,rUs:p.rUs-.01}],['通膨高 1 個百分點',{inf:p.inf+.01}]];
  if(p.ltcY>0&&p.ltc>p.ltcIns)SC.push(['不計長照費用',{ltcY:0}]);
- SC.push(['不順：報酬各低 1 點，通膨高 1 點',rough(p)]);
+ SC.push(['條件變差：報酬各低 1 點，通膨高 1 點',rough(p)]);
  const out=SC.map(()=>[]),L=SC.length-1,draw=()=>{$('sens').innerHTML='<tr><th>情況</th><th>需要</th><th>成功機率</th></tr>'+SC.map((x,i)=>`<tr class="${i?'':'on'}"><td class="w">${x[0]}</td><td>${out[i].length<2?'計算中':out[i][1]==null?'無法達成':about(out[i][1])}</td><td>${out[i].length?pc(out[i][0]):''}</td></tr>`).join('')};
  // 壞消息先算，和主要機率一起出現
  low=rate(rough(p),P);out[L]=[low];$('low').textContent=pc(low);out[0]=[r.rate];say();$('low').textContent=sho(low);ruler();draw();fresh('low','say','ruler','sens');await tick();step();
@@ -374,17 +374,17 @@ async function calc(id){
  last.said+=`報酬各低 1 點、通膨高 1 點時約 ${pc(low)}。`;
  // 補差距
  const sv=p.ret>p.age?await find((x,X)=>rate({...p,save:x},X),0,1e6,tg,P,P0,tick):null,up=Math.ceil((sv??0)/500)*500;
- const setInv=()=>inv=(need==null?'即使資產再多，仍有太多情境失敗。請先降低目標機率或支出。':gap>0?`退休時大約差 ${about(gap)}。`:'')+(p.ret<=p.age?'':`<b>要達標，每月至少投資：猜對時${amt(sv)}，不順時${badSv===undefined?'計算中':amt(badSv)}</b>。你填的是 ${yuan(p.save)}。`);
+ const setInv=()=>inv=(need==null?'即使資產再多，仍有太多情境失敗。請先降低目標機率或支出。':gap>0?`退休時大約差 ${about(gap)}。`:'')+(p.ret<=p.age?'':`<b>要達標，每月至少投資：猜對時${amt(sv)}，條件變差時${badSv===undefined?'計算中':amt(badSv)}</b>。你填的是 ${yuan(p.save)}。`);
  const amt=v=>v==null?'超過 100 萬元':v===0||Math.ceil(v/500)===0?'不用再投資':'約 '+yuan(Math.ceil(v/500)*500);let badSv;setInv();say();busy(false);$('spin').hidden=false;step();
  if(p.ret>p.age){const q=rough(p);badSv=await find((x,X)=>rate({...q,save:x},X),0,1e6,tg,P,P0,tick);setInv();say()}step();
  for(let i=3;i<=L;i++){const q={...p,...SC[i][1]};out[i]=[i===L?low:rate(q,P),await needOf(q,P,P0,tick)];draw();if(i===4&&L===5){ltcN=out[4][1];say()}}
  step();
- $('gapT').textContent=ok?'可以調整的空間':'怎麼補上差距';$('gapP').textContent=`每種做法各自單獨調整，都以 ${pc(tg)} 成功機率為準。除了寫明「不順時」的那列，都假設報酬與通膨猜對。`;
+ $('gapT').textContent=ok?'可以調整的空間':'怎麼補上差距';$('gapP').textContent=`每種做法各自單獨調整，都以 ${pc(tg)} 成功機率為準。除了寫明「條件變差時」的那列，都假設報酬與通膨猜對。`;
  let ra=null;for(let a=p.age;a<=Math.min(80,p.end-1);a++){const q={...p,ret:a};if(rate(q,P0)<tg-.06)continue;await tick();if(rate(q,P)>=tg){ra=a;break}}
  const sp=await find((x,X)=>rate({...p,spend:x},X),0,Math.max(2e5,p.spend*4),tg,P,P0,tick,false),dn=Math.floor((sp??0)/500)*500;
  $('lev').innerHTML='<tr><th>只改這一項</th><th>可以到</th><th>和現在比</th></tr>'+[['最早退休年齡',ra==null?'80 歲前達不到':ra+' 歲',ra==null?'需搭配其他做法':ra<p.ret?`早 ${p.ret-ra} 年`:ra>p.ret?`晚 ${ra-p.ret} 年`:'相同'],
  ['每月至少投資',p.ret<=p.age?'已退休':sv==null?'超過 100 萬元':'約 '+yuan(up),p.ret<=p.age||sv==null?'':up>p.save?`多 ${yuan(up-p.save)}`:up<p.save?`少 ${yuan(p.save-up)}`:'相同'],
- ...(p.ret>p.age?[['不順時每月至少投資',amt(badSv),badSv==null?'':Math.ceil(badSv/500)*500>p.save?`多 ${yuan(Math.ceil(badSv/500)*500-p.save)}`:`少 ${yuan(p.save-Math.ceil(badSv/500)*500)}`]]:[]),
+ ...(p.ret>p.age?[['條件變差時每月至少投資',amt(badSv),badSv==null?'':Math.ceil(badSv/500)*500>p.save?`多 ${yuan(Math.ceil(badSv/500)*500-p.save)}`:`少 ${yuan(p.save-Math.ceil(badSv/500)*500)}`]]:[]),
  ['退休後每月最多花',sp==null?'無法達成':'約 '+yuan(dn),sp==null?'降到 0 仍不足':dn<p.spend?`少 ${yuan(p.spend-dn)}`:dn>p.spend?`多 ${yuan(dn-p.spend)}`:'相同']].map(x=>`<tr><td class="w">${x[0]}</td><td><b>${x[1]}</b></td><td>${x[2]}</td></tr>`).join('');fresh('lev');step();
  // 現金比例
  const rows=[];for(const c of[0,.1,.2,.3,.4,.5]){await tick();const a=full({...p,cash:c,strat:1},P);await tick();rows.push({c,a,b:c?rate({...p,cash:c,strat:0},P):a.rate})}
