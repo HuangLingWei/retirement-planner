@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>退休試算</title>
+<meta name="description" content="台灣退休情境試算：算出大約需要多少錢才能退休，以及錢用得到幾歲的機率。僅供參考，不是投資建議。">
 <meta name="claude:search" content="台灣退休規劃試算網站，算出需要多少錢才能退休與成功機率。輸入資產、定期定額、股票 ETF、股息、租金、勞保勞退國民年金、通膨、長照與負債，用逐列的退休存摺看每段人生的花費與資產，比較股災時的現金比例，並開關政府政策情境。白底、灰色細框線、藍色選取狀態的分頁工具介面。也稱退休計算機、FIRE 計算機。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..600&family=Noto+Sans+TC:wght@400;600&display=swap">
 <style>
@@ -49,7 +50,7 @@ select{height:36px;width:100%;font:15px "Mona Sans","Noto Sans TC",sans-serif;ba
 .chart{padding:14px 16px 10px}svg.c{display:block;width:100%;overflow:visible}svg.c text{font:13px "Mona Sans","Noto Sans TC",sans-serif;fill:var(--mut)}#fanR{font-size:14px;margin:8px 0 0;max-width:none}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 36px;margin-top:28px}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px 0 8px 14px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{font-weight:400;font-size:13px;color:var(--mut)}th:first-child,td:first-child{text-align:left;padding-left:0}tr.on td{font-weight:600}td.w{white-space:normal}.yr table{font-size:13px}.yr td,.yr th{padding-block:5px}
-.bd{padding:14px 16px}.bd>:last-child{margin-bottom:0}.box+.box{margin-top:24px}.box>header{min-height:48px}
+.foot{background:var(--panel);border-top:1px solid var(--line);padding-block:24px 36px;font-size:14px}.foot h2{font-size:15px}.foot :is(ul,p){max-width:60em}.foot ul{margin-bottom:18px}.foot p{margin:0}#src>.mr:first-child{border-top:1px solid var(--line)}.bd{padding:14px 16px}.bd>:last-child{margin-bottom:0}.box+.box{margin-top:24px}.box>header{min-height:48px}
 .hd2{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:start;justify-content:space-between}
 .ask{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px 36px;margin:10px 0 24px}.ask fieldset{border:0;padding:0;margin:0}.ask legend{font-weight:600;padding:0;margin-bottom:8px}.ask p{margin:8px 0 0}.ask .sw{width:fit-content}.ask .sw button{min-height:36px;padding:0 16px;font-size:14px}
 #own{display:flex;flex-wrap:wrap;gap:0 24px}#own label{display:flex;gap:9px;align-items:center;min-height:38px;cursor:pointer}#own input{width:18px;height:18px;margin:0;accent-color:var(--blue)}
@@ -124,7 +125,13 @@ select{height:36px;width:100%;font:15px "Mona Sans","Noto Sans TC",sans-serif;ba
 <div class="mr"><h3>稅、退休金與租金</h3><ul><li>不含證券交易稅、最低稅負制、遺產稅、軍公教與其他國家退休金。</li><li>勞退最低保證收益、勞保請領後再就業等細節未納入。</li><li>租金假設租給個人，所以現行制度下不扣補充保費；所得以租金 57% 計。</li></ul></div>
 <div class="mr"><h3>長照</h3><ul><li>長照預設為一定會發生。衛福部調查的失能率，85 到 89 歲約 49%，90 歲以上約 73%，所以預設偏保守；費用是概估。</li><li>長照扣除額 18 萬元沒有套用排富條件；70 歲以上免稅額加成也沒有計入。</li></ul></div>
 </div>
-<div class="box"><header><h2>資料來源</h2><span class="sm mut">查閱日 2026 年 12 月 24 日</span></header><div id="src"></div></div></section></main>
+<div class="box"><header><h2>資料來源</h2><span class="sm mut">查閱日 2026 年 12 月 24 日</span></header><div class="mr"><h3>還沒核實</h3><ul><li>綜所稅級距金額：目前採用媒體報導，官方附件還沒核對。</li><li>2027 年國民年金費率：查不到公告，先用 2025 年起的 10.5%。</li><li>台股、美股、勞退基金的歷史報酬與歷年通膨：來自非官方網站，2003 年以前的台股股息是自行估計。</li><li>長照費用是概估；補充保費改制與勞保基金用罄年份來自媒體或非官方網站。</li></ul></div><div id="src"></div></div></section></main>
+<footer class="foot"><div class="wrap"><h2>免責聲明</h2><ul>
+<li><strong>這是個人製作的情境試算，只供參考。</strong>內容不是投資、稅務、法律或理財建議，也不推薦任何商品，尚未經專業人士審閱。</li>
+<li>結果來自歷史資料和你填的假設。過去的表現不代表未來，實際結果可能差很多。做決定前，請自行查證或詢問合格的專業人員。</li>
+<li>部分數值還沒有核對到官方來源，包括綜所稅級距金額、2027 年國民年金費率、歷史報酬與通膨，詳見<a href="#method">算法與來源</a>。勞保、勞退、國保和稅務，請以主管機關最新公告為準。</li>
+<li>本站與政府機關、金融機構無關。在法律允許的範圍內，作者不對使用本站造成的損失負責。</li></ul>
+<h2>你的資料</h2><p>你填的數字只存在這個瀏覽器，不會傳給作者，本站也沒有放追蹤或廣告程式。用共用電腦時，請在離開前清除瀏覽器的網站資料。字體由 Google Fonts 提供，所以 Google 和網站主機會收到你的 IP 位址等一般連線資訊。</p></div></footer>
 <div id="term" role="dialog" aria-labelledby="termT" aria-describedby="termP" hidden><div class="th"><h3 id="termT"></h3><button id="termX" aria-label="關閉"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div><p id="termP"></p><a href="#method">看全部名詞</a></div>
 <div id="tip"></div>
 <script>
