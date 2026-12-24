@@ -163,7 +163,7 @@ function marks(){
  for(const k of CORE)$(k).closest('label').classList.toggle('isx',pe.includes(k));
  for(const b of document.querySelectorAll('[data-rest]')){const m=pe.filter(k=>G[b.dataset.rest][2].some(f=>f[0]===k)).length;b.hidden=!m;b.textContent=`其餘 ${m} 格照用範例`}
  for(const e of document.querySelectorAll('#q label,#g label')){const c=e.querySelector('input,select');if(c&&SP.has(c.id))e.hidden=S.couple!=1}
- $('demo').hidden=!n;$('demoT').textContent=n===CORE.filter(k=>S.couple==1||!SP.has(k)).length?'這是範例的結果，還不是你的。填完前兩步，就能看到自己的。':`還有 ${n} 格是範例數字，所以結果還不完全是你的。`;$('fill').textContent=n>12?'填我的數字':'填下一格';
+ $('demo').hidden=!n;$('demoT').textContent=n===CORE.filter(k=>S.couple==1||!SP.has(k)).length?'這是範例的結果，還不是你的。填完前兩步，就能看到自己的。':`還有 ${n} 格是範例數字，所以結果還不完全是你的。`;$('fill').textContent=n>=12?'填我的數字':'填下一格';
  $('condS').textContent=n?`還有 ${n} 格是範例`:`${S.age} 歲，${S.ret} 歲退休，每月投資 ${(+S.save).toLocaleString()} 元`;
  $('labHint').hidden=!(S.salary>0&&S.labSal>S.salary*1.06);
  for(const b of document.querySelectorAll('[data-go]'))b.hidden=!dirty}
