@@ -77,7 +77,7 @@ details.g{break-inside:avoid;border:1px solid var(--line);border-radius:6px;marg
 <section role="tabpanel" id="overview" aria-labelledby="t-overview" tabindex="-1"><div class="ov">
 <div class="hero"><div class="demo dm" id="demo" hidden><span id="demoT"></span><button id="fill">填我的數字</button></div><h1 id="title" data-c>退休需要多少錢</h1><ul class="say" id="say" data-c><li><span></span><span class="mut">正在模擬 5,000 種未來，約需 10 秒。</span></li></ul><div id="ruler" data-c></div></div>
 <details class="cond" id="cond"><summary><span>你的條件<small id="condS"></small></span><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary><div><p class="sm mut">看不懂的詞，點旁邊的小燈泡<span data-b="real"></span>就有白話解釋。</p><div id="q"></div><a href="#conditions">查看全部條件</a></div></details>
-<div class="more"><div class="box"><header><h2>退休存摺<span data-b="book"></span></h2><div class="sw" id="swS" role="group" aria-label="存摺情境"><button data-sc="0" aria-pressed="true">平均</button><button data-sc="1" aria-pressed="false">不順</button></div><div class="sw" role="group" aria-label="顯示方式"><button data-vw="0" aria-pressed="true">存摺</button><button data-vw="1" aria-pressed="false">走勢圖</button></div></header>
+<div class="more"><div class="box"><header><h2>退休存摺<span data-b="book"></span></h2><div class="sw" id="swS" role="group" aria-label="存摺情境"><button data-sc="0" aria-pressed="true">平均</button><button data-sc="1" aria-pressed="false">不順</button></div><span data-b="low" id="lowB"></span><div class="sw" role="group" aria-label="顯示方式"><button data-vw="0" aria-pressed="true">存摺</button><button data-vw="1" aria-pressed="false">走勢圖</button></div></header>
 <div id="vBook"><div class="pr hd"><span></span><span>年齡</span><span>這段期間</span><span>期初每月（今日幣值）<span data-b="real"></span></span><span class="as" style="font-weight:400">期初資產</span></div><div id="book" data-c><div class="wait"><span class="spin"></span>正在計算每一年的收支</div></div><div class="leg" id="cl"></div></div>
 <div id="vFan" class="chart" hidden><svg class="c" id="fan" height="320" tabindex="0" role="img" aria-label="各年齡資產走勢，可用左右方向鍵逐年查看" data-c></svg><p id="fanR" aria-live="polite"></p><p class="sm mut" style="margin:4px 0 6px;max-width:none">線是中位數，色帶是 5,000 種未來的中間八成。金額已扣除通膨，不含尚未領取的勞退專戶。<span data-b="fan"></span></p></div></div>
 <p class="sm mut" id="bookN" style="margin:10px 0 0;max-width:none"></p>
@@ -171,7 +171,7 @@ function marks(){
 function hold(){dirty=true;job++;store();busy(true);$('spin').hidden=true;$('err').hidden=true;$('state').textContent='等你填完';document.querySelectorAll('[data-c],#pol .r').forEach(e=>e.classList.add('stale'));marks()}
 const fld=f=>`<label class="f"><span>${f[1]}${bulb(f[0])}</span>${inp(f)}${(f[2]==='s'?f[5]:f[6])?`<i>${f[2]==='s'?f[5]:f[6]}</i>`:''}${CORE.includes(f[0])?`<button type="button" class="ex" data-ex="${f[0]}" aria-label="${f[1]}目前是範例，照用這個數字">範例，照用</button>`:''}${f[0]==='labSal'?'<i class="er" id="labHint" hidden>比你的月薪高不少，請再確認。填太高會高估勞保年金。</i>':''}</label>`;
 const TERMS=[["看懂結果",[["成功機率","電腦用過去 38 年的漲跌，拼出 5,000 種可能的未來。88% 就是其中約 4,400 種，錢能用到你規劃的歲數。它不是保證，前提是你填的假設都差不多正確。","suc"],
-["不順時","故意把條件調差：股票每年少賺 1 個百分點，物價每年多漲 1 個百分點。用來看計畫禁不禁得起猜錯。","low"],
+["平均與不順","「平均」是照你填的數字算。「不順」是故意把條件調差：投資每年少賺 1 個百分點（例如 7% 變 6%），物價每年多漲 1 個百分點（例如 2% 變 3%）。它不是預測，是看計畫禁不禁得起猜錯。","low"],
 ["百分點","兩個百分比直接相減。7% 變成 6%，就是低 1 個百分點。","pt"],
 ["需要","退休那天要準備好的錢，讓成功機率達到你設定的目標。因為沒人知道未來報酬，所以給一個範圍：報酬好一點就少準備，差一點就多準備。","need"],
 ["預計會有、中位數","照你現在的存法，退休那天大概會有多少。中位數是把 5,000 種結果由少排到多，正中間那一個：一半比它多，一半比它少。","have"],
@@ -411,7 +411,7 @@ document.addEventListener('click',e=>{const tp=e.target.closest('.tp');if(tp){e.
  if(d.pre)set(PRE[d.pre]);
  if(b.getAttribute('role')==='tab')goTab(b.id.slice(2));
  if(d.sc){sc=+d.sc;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);ledger()}
- if(d.vw){for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);const f=d.vw==='1';$('vBook').hidden=$('bookN').hidden=f;$('vFan').hidden=!f;$('swS').hidden=f;fan()}
+ if(d.vw){for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);const f=d.vw==='1';$('vBook').hidden=$('bookN').hidden=f;$('vFan').hidden=!f;$('swS').hidden=$('lowB').hidden=f;fan()}
  if(b.id==='all'&&routes){const a=stages(routes[sc]).map(x=>routes[sc].p.age+x.t),full=a.every(x=>opened.has(x));a.forEach(x=>full?opened.delete(x):opened.add(x));ledger();$('all').focus()}
  if(b.id==='retry')go();
  if((b.id==='undo'||b.id==='undo2')&&undo.length)back();
