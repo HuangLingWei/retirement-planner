@@ -143,7 +143,7 @@ const $=i=>document.getElementById(i),KEY='retire-tw-v1';
 // [id, 名稱, 單位, 預設, 最小, 最大, 說明]；單位 % 與 萬 會換算
 const G=[
 ['q','',[['age','目前年齡','歲',35,18,90],['ret','退休年齡','歲',62,30,90],['assets','現有投資資產','萬',150,0,1e5,'股票、ETF、基金與存款'],['save','每月可投資金額','元',20000,0,1e7,'定期定額，不含租金與勞退自提'],['spend','退休後每月生活費','元',40000,0,1e7,'今日幣值，全家合計'],['target','希望的成功機率','%',85,50,99]]],
-['two','',[['couple','家庭狀況','s',0,[['0','單身'],['1','夫妻']]],['sAge','配偶年齡','歲',35,18,90],['salary','目前月薪','元',60000,0,1e7],['sSalary','配偶月薪','元',0,0,1e7],['labSal','勞保平均投保薪資','元',45800,0,45800,'最高 60 個月平均，上限 45,800'],['labYears','已有勞保年資','年',10,0,50],['sLabSal','配偶投保薪資','元',45800,0,45800],['sLabYears','配偶勞保年資','年',8,0,50],['pen','勞退專戶累積','萬',40,0,1e4],['sPen','配偶勞退累積','萬',0,0,1e4],['emergency','緊急預備金','萬',30,0,1e4,'另外存放、不投資，最後才動用']]],
+['two','',[['couple','家庭狀況','s',0,[['0','單身'],['1','夫妻']]],['sAge','配偶年齡','歲',35,18,90],['salary','目前月薪','元',60000,0,1e7],['sSalary','配偶月薪','元',0,0,1e7],['labSal','勞保平均投保薪資','元',45800,0,45800,'最高 60 個月平均，上限 45,800'],['labYears','已有勞保年資','年',10,0,50],['sLabSal','配偶投保薪資','元',0,0,45800,'有上班才要填，上限 45,800'],['sLabYears','配偶勞保年資','年',0,0,50],['pen','勞退專戶累積','萬',40,0,1e4],['sPen','配偶勞退累積','萬',0,0,1e4],['emergency','緊急預備金','萬',30,0,1e4,'另外存放、不投資，最後才動用']]],
 ['key','',[['rTw','台股含息年報酬','%',7,-5,20,'1988 到 2025 年約 9.8%，預設打折'],['rUs','美股含息年報酬（美元）','%',8,-5,20,'同期約 11.5%，預設打折'],['inf','每年通膨','%',2,-1,15,'同期平均約 1.7%'],['ltcY','長照年數','年',7,0,30,'假設一定會發生，從 85 歲開始；填 0 表示不計'],['ltc','長照每月費用','元',45000,0,1e6,'每人，今日幣值；重度約 3 到 6 萬']]],
 ['個人與家庭','',[['end','規劃到幾歲','歲',95,60,110],['goal','退休金的用法','s',0,[['0','可以花完'],['1','保留退休時的本金']]],['legacy','至少留下','萬',0,0,1e5,'選「可以花完」時適用，今日幣值']]],
 ['薪資與儲蓄','',[['wageG','薪資與投資金額年成長','%',2,-5,15]]],
@@ -161,7 +161,10 @@ for(const[,,a]of G)for(const f of a){F[f[0]]=f;DEF[f[0]]=f[3]}
 for(const p of POL){DEF[p[0]]=0;if(p[3]){F[p[3]]=[p[3],p[1],p[4],p[5],p[6],p[7]];DEF[p[3]]=p[5]}}
 let S={...DEF},saved=[],undo=[],last=null;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const load=d=>{if(!d||typeof d!=='object')return;for(const k in DEF)if(d.S&&isFinite(d.S[k])&&d.S[k]!==null)S[k]=+d.S[k];if(Array.isArray(d.saved))saved=d.saved.slice(0,4);if(Array.isArray(d.seen))d.seen.forEach(k=>CORE.includes(k)&&seen.add(k));for(const k of CORE)if(S[k]!==DEF[k])seen.add(k);if(Array.isArray(d.own))d.own.forEach(k=>OWN.some(o=>o[0]===k)&&own.add(k))};
+const load=d=>{if(!d||typeof d!=='object')return;for(const k in DEF)if(d.S&&isFinite(d.S[k])&&d.S[k]!==null)S[k]=+d.S[k];
+ // 配偶勞保的舊範例是 45,800 元、8 年。使用者沒確認過就改成新的預設值 0
+ if(Array.isArray(d.seen))for(const[k,v]of[['sLabSal',45800],['sLabYears',8]])if(S[k]===v&&!d.seen.includes(k))S[k]=DEF[k];
+ if(Array.isArray(d.saved))saved=d.saved.slice(0,4);if(Array.isArray(d.seen))d.seen.forEach(k=>CORE.includes(k)&&seen.add(k));for(const k of CORE)if(S[k]!==DEF[k])seen.add(k);if(Array.isArray(d.own))d.own.forEach(k=>OWN.some(o=>o[0]===k)&&own.add(k))};
 const inp=f=>f[2]==='s'?`<select id="${f[0]}" aria-label="${f[1]}">${f[4].map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select>`:`<div class="in"><input id="${f[0]}" type="text" inputmode="decimal" autocomplete="off" aria-label="${f[1]}"><span>${f[2]==='萬'?'萬元':f[2]}</span></div>`;
 // 前兩步的數字一開始是範例。seen 記住使用者改過或按了「照用」的欄位
 const MOVED={'個人與家庭':'單身或夫妻、配偶年齡','薪資與儲蓄':'月薪與緊急預備金','股票、ETF 與股息':'台股與美股報酬','勞保與國民年金':'投保薪資與勞保年資','勞退新制':'勞退專戶累積','醫療與長照細項':'長照年數與每月費用'};
@@ -181,7 +184,7 @@ function marks(){
  groups();
  $('demo').hidden=!n;$('demoT').textContent=n===CORE.filter(k=>S.couple==1||!SP.has(k)).length?'這是範例的結果，還不是你的。填完前兩步，就能看到自己的。':`還有 ${n} 格是範例數字，所以結果還不完全是你的。`;$('fill').textContent=n>=12?'填我的數字':'填下一格';
  $('condS').textContent=n?`還有 ${n} 格是範例`:`${S.age} 歲，${S.ret} 歲退休，每月投資 ${(+S.save).toLocaleString()} 元`;
- $('labHint').hidden=!(S.salary>0&&S.labSal>S.salary*1.06);
+ $('labHint').hidden=!(S.salary>0&&S.labSal>S.salary*1.06);$('sLabHint').hidden=!((S.sSalary>0||S.sLabYears>0)&&!S.sLabSal);
  for(const b of document.querySelectorAll('[data-go]'))b.hidden=!dirty}
 const val=(k,s=S)=>{const f=F[k];return !f?(s[k]?'開':'關'):f[2]==='s'?f[4].find(o=>o[0]==s[k])?.[1]??'':(+s[k]).toLocaleString('en-US',{maximumFractionDigits:3})+(/^[%]$/.test(f[2])?'%':' '+(f[2]==='萬'?'萬元':f[2]))};
 // 收合時也看得到目前填了什麼
@@ -194,7 +197,7 @@ function groups(){
  for(const p of POL)$(p[0]).closest('.pol').classList.toggle('on',!!S[p[0]])}
 // 填前兩步時先不算，離開表單或按「更新結果」才一起算
 function hold(){dirty=true;job++;store();busy(true);$('spin').hidden=true;$('err').hidden=true;$('state').textContent='等你填完';document.querySelectorAll('[data-c],#pol .r').forEach(e=>e.classList.add('stale'));marks()}
-const fld=f=>`<label class="f"><span>${f[1]}${bulb(f[0])}</span>${inp(f)}${(f[2]==='s'?f[5]:f[6])?`<i>${f[2]==='s'?f[5]:f[6]}</i>`:''}${CORE.includes(f[0])?`<button type="button" class="ex" data-ex="${f[0]}" aria-label="${f[1]}目前是範例，照用這個數字">範例，照用</button>`:''}${f[0]==='labSal'?'<i class="er" id="labHint" hidden>比你的月薪高不少，請再確認。填太高會高估勞保年金。</i>':''}</label>`;
+const fld=f=>`<label class="f"><span>${f[1]}${bulb(f[0])}</span>${inp(f)}${(f[2]==='s'?f[5]:f[6])?`<i>${f[2]==='s'?f[5]:f[6]}</i>`:''}${CORE.includes(f[0])?`<button type="button" class="ex" data-ex="${f[0]}" aria-label="${f[1]}目前是範例，照用這個數字">範例，照用</button>`:''}${f[0]==='labSal'?'<i class="er" id="labHint" hidden>比你的月薪高不少，請再確認。填太高會高估勞保年金。</i>':''}${f[0]==='sLabSal'?'<i class="er" id="sLabHint" hidden>配偶有月薪或勞保年資，這格也要填，不然會少算勞保年金。</i>':''}</label>`;
 const TERMS=[["看懂結果",[["成功機率","電腦用過去 38 年的漲跌，拼出 5,000 種可能的未來。88% 就是其中約 4,400 種，錢能用到你規劃的歲數。它不是保證，前提是你填的假設都差不多正確。","suc"],
 ["平均與條件變差","「平均」是照你填的數字算。「條件變差」是故意把條件調差：投資每年少賺 1 個百分點（例如 7% 變 6%），物價每年多漲 1 個百分點（例如 2% 變 3%）。它不是預測，是看計畫禁不禁得起猜錯。","low"],
 ["百分點","兩個百分比直接相減。7% 變成 6%，就是低 1 個百分點。","pt"],
@@ -374,11 +377,16 @@ const needOf=(p,P,P0,tick)=>find((A,X)=>rate(p,X,A),0,5e8,p.target,P,P0,tick);
 // 計算狀態：舊數字先變灰，每一塊算完再恢復
 const fresh=(...a)=>a.forEach(i=>$(i).classList.remove('stale'));
 function busy(on){$('spin').hidden=!on;for(const b of['copy','keep','keep2'])$(b).disabled=on}
+// 年齡互相矛盾時不計算。傳回 [說明, 要改的欄位]
+function conflict(){
+ if(S.age>S.ret)return[`目前 ${S.age} 歲，退休年齡卻填 ${S.ret} 歲。如果已經退休，退休年齡請填 ${S.age}。`,'ret'];
+ if(S.end<=S.ret)return[`規劃到 ${S.end} 歲，必須比退休年齡 ${S.ret} 歲大。不確定可以填 95。`,'end'];
+ return null}
 async function go(){const id=++job;dirty=false;marks();store();busy(true);$('state').textContent='計算中';$('err').hidden=true;$('live').textContent='計算中';document.querySelectorAll('[data-c]').forEach(e=>e.classList.add('stale'));document.querySelectorAll('#pol .r').forEach(e=>e.classList.add('stale'));
  try{await calc(id);$('state').textContent='已更新';$('spin').hidden=true;$('live').textContent=`計算完成。${$('title').textContent}`}
- catch(e){if(e===STOP)return;console.error(e);last=null;routes=null;$('spin').hidden=true;$('state').textContent='計算失敗';$('live').textContent='';$('errP').textContent='計算中途出錯，畫面上變灰的數字是舊的，請不要使用。你可以重新計算，或復原上一步的修改。（'+(e?.message||e)+'）';$('undo2').disabled=!undo.length;$('err').hidden=false;$('err').scrollIntoView({block:'nearest'})}}
+ catch(e){if(e===STOP)return;if(!e.input)console.error(e);last=null;routes=null;$('spin').hidden=true;$('state').textContent=e.input?'年齡要修改':'計算失敗';$('live').textContent='';$('retry').hidden=!!e.input;$('errP').textContent=e.input?e.message+'改好之前不會計算，畫面上變灰的數字請不要使用。':'計算中途出錯，畫面上變灰的數字是舊的，請不要使用。你可以重新計算，或復原上一步的修改。（'+(e?.message||e)+'）';$('undo2').disabled=!undo.length;$('err').hidden=false;$('err').scrollIntoView({block:'nearest'})}}
 async function calc(id){
- const tick=async()=>{await wait();if(id!==job)throw STOP};await tick();
+ const tick=async()=>{await wait();if(id!==job)throw STOP};await tick();const bad=conflict();if(bad)throw Object.assign(Error(bad[0]),{input:true});
  const p=params(),T=p.end-p.age,P=makePaths(N,T),P0=P.slice(0,N0),tg=p.target;
  let n=0;const step=()=>{$('state').textContent=`計算中 ${++n}/9`};step();
  const r=full(p,P);await tick();last={p,r,need:null};routes=[walk(p),walk(rough(p))];
