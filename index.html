@@ -5,43 +5,57 @@
 <meta name="claude:search" content="台灣退休規劃試算網站，算出需要多少錢才能退休與成功機率。輸入資產、定期定額、股票 ETF、股息、租金、勞保勞退國民年金、通膨、長照與負債，用逐列的退休存摺看每段人生的花費與資產，比較股災時的現金比例，並開關政府政策情境。白底、灰色細框線、藍色選取狀態的分頁工具介面。也稱退休計算機、FIRE 計算機。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..600&family=Noto+Sans+TC:wght@400;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1117);--panel:light-dark(#f6f8fa,#151b23);--ink:light-dark(#1f2328,#f0f6fc);--mut:light-dark(#59636e,#9198a1);--line:light-dark(#d1d9e0,#3d444d);--edge:light-dark(#818b98,#6e7681);--blue:light-dark(#0969da,#4493f8);--go:light-dark(#1a7f37,#238636);--ok:light-dark(#1a7f37,#3fb950);--red:light-dark(#d1242f,#f85149);--amber:light-dark(#9a6700,#d29922);--note:light-dark(#fff8c5,#272115);--soft:light-dark(#b6dcff,#1c4a7f);--grey:light-dark(#9aa4af,#656c76);
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1117);--panel:light-dark(#f6f8fa,#151b23);--ink:light-dark(#1f2328,#f0f6fc);--mut:light-dark(#59636e,#9198a1);--line:light-dark(#d1d9e0,#3d444d);--edge:light-dark(#818b98,#6e7681);--brand:light-dark(#00727f,#5cc0cb);--go:light-dark(#00727f,#11707d);--warm:light-dark(#b45309,#e3a04a);--gold:light-dark(#bf8700,#d29922);--l1:light-dark(#0086a0,#1a9db8);--l2:light-dark(#b45309,#c98524);--sun:#f4b740;--band:light-dark(#0c4a53,#0b2f35);--h1:light-dark(#17707c,#134a53);--h2:light-dark(#2b8a96,#1b5f69);--ok:light-dark(#1a7f37,#3fb950);--red:light-dark(#d1242f,#f85149);--amber:light-dark(#9a6700,#d29922);--note:light-dark(#fff8c5,#272115);--soft:light-dark(#b5dce0,#1c4f57);--grey:light-dark(#9aa4af,#656c76);
 --c1:light-dark(#0550ae,#1f6feb);--c2:light-dark(#bf8700,#b08800);--c3:light-dark(#139aa3,#1a9ba3);--c4:light-dark(#ce5c9a,#db61a2);--c5:light-dark(#218bff,#589df6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{scroll-padding:120px 0 24px}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Mona Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Mona Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
 .wrap{max-width:1280px;margin-inline:auto;padding-inline:24px}
-h1,h2,h3{font-weight:600;margin:0;line-height:1.35;text-wrap:balance}h1{font-size:clamp(22px,2.4vw,28px);font-stretch:112%;margin-bottom:12px;word-break:keep-all;overflow-wrap:anywhere}h2{font-size:20px;margin-bottom:6px}h3{font-size:15px;margin-bottom:8px}
+h1,h2,h3{font-weight:600;margin:0;line-height:1.35;text-wrap:balance}h1{font-size:clamp(22px,2.4vw,28px);font-stretch:112%;margin-bottom:12px;word-break:keep-all;overflow-wrap:anywhere}h2{font-size:22px;margin-bottom:6px}h3{font-size:15px;margin-bottom:8px}
 p{margin:0 0 12px;max-width:46em}ul{padding-left:1.2em;margin:0 0 12px;max-width:62em}li{margin:5px 0}
-.mut{color:var(--mut)}small,.sm{font-size:14px}a{color:var(--blue)}.bad{color:var(--red);font-weight:600}
+.mut{color:var(--mut)}small,.sm{font-size:14px}a{color:var(--brand)}.bad{color:var(--red);font-weight:600}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-:is(button,a,select,summary,input[type=checkbox],svg):focus-visible,.in:focus-within{outline:2px solid var(--blue);outline-offset:2px}
-button{min-height:36px;padding:0 14px;font:600 14px "Mona Sans","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;cursor:pointer}button:hover{background:var(--panel)}
+:is(button,a,select,summary,input[type=checkbox],svg):focus-visible,.in:focus-within{outline:2px solid var(--brand);outline-offset:2px}
+button{min-height:36px;padding:0 14px;font:600 14px "Mona Sans","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;cursor:pointer}button:hover{background:var(--panel)}
 button.p{background:var(--go);border-color:var(--go);color:#fff}button.p:hover{filter:brightness(.93)}button:disabled{background:var(--panel);border-color:var(--line);color:var(--mut);cursor:not-allowed;filter:none}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .top{background:var(--panel)}.top .wrap{display:flex;align-items:center;gap:8px;padding-block:14px 8px}.top strong{font-size:17px;font-weight:600;font-stretch:115%;margin-right:auto}#msg{font-size:14px;color:var(--mut)}
 .nav{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
-[role=tablist]{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}[role=tab]{flex:none;display:flex;gap:7px;align-items:center;min-height:44px;padding:0 10px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;font-weight:400}[role=tab] .i{color:var(--mut)}[role=tab][aria-selected=true]{font-weight:600;color:var(--blue);border-color:var(--blue)}[role=tab][aria-selected=true] .i{color:inherit}[role=tab]:focus-visible{outline-offset:-3px}
+[role=tablist]{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}[role=tab]{flex:none;display:flex;gap:7px;align-items:center;min-height:44px;padding:0 10px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;font-weight:400}[role=tab] .i{color:var(--mut)}[role=tab][aria-selected=true]{font-weight:600;color:var(--brand);border-color:var(--brand)}[role=tab][aria-selected=true] .i{color:inherit}[role=tab]:focus-visible{outline-offset:-3px}
 .res{background:var(--bg);border-top:1px solid var(--line)}.res .wrap{display:flex;gap:4px 24px;align-items:center;min-height:38px;font-size:14px}.res b{font-weight:600;margin-left:6px;white-space:nowrap}.res .st{margin-left:auto;color:var(--mut);display:flex;gap:7px;align-items:center;white-space:nowrap}
-.spin{width:12px;height:12px;border:2px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:s .9s linear infinite}@keyframes s{to{transform:rotate(1turn)}}
+.spin{width:12px;height:12px;border:2px solid var(--line);border-top-color:var(--brand);border-radius:50%;animation:s .9s linear infinite}@keyframes s{to{transform:rotate(1turn)}}
 .stale{opacity:.65}
 [role=tabpanel]{padding-block:24px 56px}[role=tabpanel]:focus-visible{outline:0}
-.err{border:1px solid var(--red);border-radius:6px;padding:14px 16px;margin-top:24px}.err p{margin-bottom:10px}
-.ov{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto 1fr;gap:0 36px}.ov>.hero{grid-area:1/1}.ov>.more{grid-area:2/1}.ov>.cond{grid-area:1/2/3/3}
+.err{border:1px solid var(--red);border-radius:10px;padding:14px 16px;margin-top:24px}.err p{margin-bottom:10px}
 .say{list-style:none;padding:0;margin:0 0 22px;font-size:16px}.say li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:9px;margin:6px 0}.say .i{margin-top:4px}.say b{font-weight:600}.say .g{color:var(--ok)}.say .a{color:var(--amber)}.say .r{color:var(--red)}
 .ru{display:grid;grid-template-columns:100px minmax(0,1fr);gap:0 12px;margin-bottom:14px}.ru .t{position:relative;height:16px;margin-top:4px;background:var(--panel);overflow:hidden}.ru .t i{position:absolute;inset-block:0;min-width:3px;border-radius:3px}.ru .t u{position:absolute;inset-block:0;width:3px;margin-left:-1px}.ru p{grid-column:2;margin:5px 0 0;font-size:14px;color:var(--mut);max-width:none}.ru p b{color:var(--ink);font-weight:600;white-space:nowrap}
-.ex{display:none}.isx .ex{display:block;grid-column:2;min-height:28px;padding:0 6px;font-size:13px;font-weight:400;background:var(--note);border-color:var(--amber);color:var(--ink)}label.f.isx>i:not(.er){grid-column:1}.isx .in,.isx select{border-color:var(--amber)}.stepb{margin:4px 0 0}#q a{font-size:inherit}.cond summary{display:none}label.f{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:3px 6px;align-items:center;font-size:14px;line-height:1.35;margin-bottom:10px}label.f i{grid-column:1/-1;font-style:normal;font-size:13px;color:var(--mut)}label.f i.er{color:var(--red)}
-.in{display:flex;align-items:center;height:36px;background:var(--bg);border:1px solid var(--edge);border-radius:6px;padding:0 10px}.in:focus-within{outline-offset:0}
+#q a{font-size:inherit}label.f{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:3px 6px;align-items:center;font-size:14px;line-height:1.35;margin-bottom:10px}label.f i{grid-column:1/-1;font-style:normal;font-size:13px;color:var(--mut)}label.f i.er{color:var(--red)}
+.in{display:flex;align-items:center;height:36px;background:var(--bg);border:1px solid var(--edge);border-radius:10px;padding:0 10px}.in:focus-within{outline-offset:0}
 .in input{flex:1;width:100%;border:0;background:none;color:inherit;font:15px "Mona Sans","Noto Sans TC",sans-serif;text-align:right;outline:0}.in span{font-size:13px;color:var(--mut);margin-left:6px;white-space:nowrap}
-select{height:36px;width:100%;font:15px "Mona Sans","Noto Sans TC",sans-serif;background:var(--bg);color:inherit;border:1px solid var(--edge);padding:0 8px;border-radius:6px}
+select{height:36px;width:100%;font:15px "Mona Sans","Noto Sans TC",sans-serif;background:var(--bg);color:inherit;border:1px solid var(--edge);padding:0 8px;border-radius:10px}
 #q h3:not(:first-child){border-top:1px solid var(--line);padding-top:16px;margin-top:18px}
-.demo{background:var(--note);border:1px solid var(--amber);border-radius:6px;padding:8px 12px;font-size:14px;margin-bottom:14px}
-.box{border:1px solid var(--line);border-radius:6px;margin-top:10px}.box>header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--panel);border-bottom:1px solid var(--line);border-radius:6px 6px 0 0;padding:8px 16px}.box>header h2{font-size:15px;margin:0 auto 0 0}
-.sw{display:flex;border:1px solid var(--line);border-radius:6px;background:var(--bg)}.sw button{border:0;min-height:30px;padding:0 12px;font-size:13px;font-weight:400;background:none;border-radius:5px}.sw button[aria-pressed=true]{color:var(--blue);font-weight:600;box-shadow:0 0 0 1px var(--blue)}
+.demo{background:var(--note);border:1px solid var(--amber);border-radius:10px;padding:8px 12px;font-size:14px;margin-bottom:14px}
+.band{position:relative;color:#fff;padding:36px 0 96px;display:flex;justify-content:space-between;align-items:end;gap:24px;margin-top:-24px}.band::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:var(--band)}.band h1{font-size:clamp(28px,3.6vw,42px);margin:0 0 8px;outline:0}.band p{margin:0;font-size:17px;color:#d5e8ea}.hill{position:absolute;right:0;bottom:56px;width:min(420px,40%);z-index:-1}
+.card,.k{background:var(--bg);border:1px solid var(--line);border-radius:14px}.card{position:relative;margin-top:-56px;padding:24px 32px 26px;box-shadow:0 6px 20px rgba(12,74,83,.08)}
+#prog{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 26px;padding:0;max-width:none}#prog li{margin:0}#prog button{width:100%;border:0;border-top:4px solid var(--line);border-radius:0;background:none;padding:8px 0 0;text-align:left;color:var(--mut);font-weight:400}#prog i{font-style:normal;margin-right:7px}#prog .done{border-color:var(--h2)}#prog [aria-current]{border-color:var(--brand);color:var(--brand);font-weight:600}
+.stp h2{font-size:26px;outline:0;margin-bottom:4px}.stp>p{margin-bottom:22px}.sg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 56px;align-items:start}.nx{display:flex;align-items:center;gap:12px;margin-top:28px}.nx button{min-height:48px;padding:0 26px;font-size:16px}#next{min-width:180px}.nx span{margin-left:auto}.askn{margin:18px 0 0;max-width:none}.lk{border:0;background:none;color:var(--brand);text-decoration:underline;padding:0 6px;font-weight:400;min-height:32px}
+#q label.f{grid-template-columns:minmax(0,1fr) 158px;margin:0;font-size:16px;gap:8px 10px}#q .in{height:46px}#q .in input{font-size:20px;font-weight:600}#q select{height:46px;font-size:16px}#q label.f i{font-size:14px}
+input[type=range]{grid-column:1/-1;width:100%;height:28px;margin:0;appearance:none;background:none;cursor:pointer;--v:0%}input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(to right,var(--brand) var(--v),var(--line) var(--v))}input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(to right,var(--brand) var(--v),var(--line) var(--v))}input[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#fff;border:2px solid var(--brand);box-shadow:0 1px 4px rgba(31,35,40,.25)}input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--brand)}input[type=range]:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:10px}input[type=range]:disabled{opacity:.45;cursor:not-allowed}
+.rs{display:block;padding:32px 0 88px}.rs .demo{color:var(--ink);margin-bottom:18px}.rs h1.stale,.rs p.stale{opacity:.75}.st2{display:flex;gap:9px;align-items:center;margin-top:10px!important;font-size:15px!important}.st2 .spin{border-color:rgba(255,255,255,.35);border-top-color:#fff}
+.kp{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:16px;margin-top:-60px}.ks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.k{padding:18px 20px;line-height:1.45}.k>span,.or>div>span{display:block;font-size:15px}.k b{display:block;font-size:clamp(24px,2.5vw,32px);font-weight:600;font-stretch:108%;line-height:1.25;margin:6px 0 4px;color:var(--brand);white-space:nowrap}.k small{display:block;color:var(--mut)}.wd{grid-column:1/-1}
+.mt{display:flex;gap:18px;align-items:center}.mt .t{position:relative;flex:1;height:12px;border-radius:6px;background:var(--line)}.mt .t i{display:block;height:100%;border-radius:6px}.mt .t u{position:absolute;inset-block:-5px;width:3px;margin-left:-1px;background:var(--ink)}
+.or{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:center}.or em{font-style:normal;color:var(--mut)}.or b{font-size:clamp(20px,2vw,25px)}
+.ch{padding-bottom:14px}.ch h2{font-size:18px}.lg2{display:flex;gap:18px;font-size:14px;margin-bottom:6px}.lg2 i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:7px;vertical-align:4px}.ch p{margin:6px 0 0}svg.c .lb{fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.intro .grow{animation:grow 1.1s ease-out both}@keyframes grow{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.mb{margin-top:36px}.mb h2,.duo h2,.sh{font-size:22px}#mine{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:10px 0}#mine button{display:flex;flex-direction:column;align-items:start;text-align:left;padding:14px 16px;font-weight:400;line-height:1.5;gap:2px}#mine b{font-weight:600}#mine span{color:var(--mut);flex:1}#mine u{color:var(--brand);margin-top:4px}
+.duo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 40px;margin-top:40px;align-items:start}.tryb{background:var(--panel);border-radius:14px;padding:20px 24px 22px}#try label.f{grid-template-columns:1fr auto;margin:14px 0 0;font-size:15px;gap:4px}#try output{font-weight:600;font-size:18px}.tr{margin:16px 0;font-size:16px}.tr b{font-size:26px;font-weight:600}.tr small{display:block;color:var(--mut)}.tr .g{color:var(--ok)}.tr .a{color:var(--amber)}.tr .r{color:var(--red)}.sh{margin-top:44px}
+body[data-tab=overview][data-mode=ask] .res{display:none}
+.box{border:1px solid var(--line);border-radius:10px;margin-top:10px}.box>header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--panel);border-bottom:1px solid var(--line);border-radius:10px 6px 0 0;padding:8px 16px}.box>header h2{font-size:15px;margin:0 auto 0 0}
+.sw{display:flex;border:1px solid var(--line);border-radius:10px;background:var(--bg)}.sw button{border:0;min-height:30px;padding:0 12px;font-size:13px;font-weight:400;background:none;border-radius:5px}.sw button[aria-pressed=true]{color:var(--brand);font-weight:600;box-shadow:0 0 0 1px var(--brand)}
 .pr{display:grid;grid-template-columns:16px 76px minmax(0,190px) minmax(0,1fr) 92px;gap:2px 14px;align-items:center;padding:9px 16px;border-top:1px solid var(--line);min-height:56px}.pr:first-child{border:0}.pr:not(.hd,.end){cursor:pointer}.pr:not(.hd,.end):hover{background:var(--panel)}.hd{min-height:0;border-bottom:1px solid var(--line)!important;padding-block:6px;font-size:13px;color:var(--mut)}.end{min-height:44px}
-.pr>button{all:unset;cursor:pointer;height:16px;color:var(--mut)}.pr>button:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:3px}.pr>button .i{display:block;transition:transform .12s}.pr>button[aria-expanded=true] .i{transform:rotate(90deg)}
+.pr>button{all:unset;cursor:pointer;height:16px;color:var(--mut)}.pr>button:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:3px}.pr>button .i{display:block;transition:transform .12s}.pr>button[aria-expanded=true] .i{transform:rotate(90deg)}
 .age{font-size:18px;font-weight:600;font-stretch:122%;white-space:nowrap}.ev{line-height:1.4}.as{text-align:right;white-space:nowrap;font-weight:600}.as small{display:none}
 .b{display:flex;gap:2px;height:10px;margin-top:3px}.b i{min-width:2px}.gap{background:repeating-linear-gradient(135deg,var(--red) 0 2px,transparent 2px 5px);box-shadow:inset 0 0 0 1px var(--red)}
 .yr{padding:4px 16px 14px 46px;border-top:1px solid var(--line);background:var(--panel)}.yr p{margin:8px 0;font-size:14px;max-width:none}
@@ -53,25 +67,25 @@ select{height:36px;width:100%;font:15px "Mona Sans","Noto Sans TC",sans-serif;ba
 .foot{background:var(--panel);border-top:1px solid var(--line);padding-block:24px 36px;font-size:14px}.foot h2{font-size:15px}.foot :is(ul,p){max-width:60em}.foot ul{margin-bottom:18px}.foot p{margin:0}#src>.mr:first-child{border-top:1px solid var(--line)}.bd{padding:14px 16px}.bd>:last-child{margin-bottom:0}.box+.box{margin-top:24px}.box>header{min-height:48px}
 .hd2{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:start;justify-content:space-between}
 .ask{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px 36px;margin:10px 0 24px}.ask fieldset{border:0;padding:0;margin:0}.ask legend{font-weight:600;padding:0;margin-bottom:8px}.ask p{margin:8px 0 0}.ask .sw{width:fit-content}.ask .sw button{min-height:36px;padding:0 16px;font-size:14px}
-#own{display:flex;flex-wrap:wrap;gap:0 24px}#own label{display:flex;gap:9px;align-items:center;min-height:38px;cursor:pointer}#own input{width:18px;height:18px;margin:0;accent-color:var(--blue)}
+#own{display:flex;flex-wrap:wrap;gap:0 24px}#own label{display:flex;gap:9px;align-items:center;min-height:38px;cursor:pointer}#own input{width:18px;height:18px;margin:0;accent-color:var(--brand)}
 .fd{border-top:1px solid var(--line)}.fd:first-child{border-top:0}.fd summary{display:grid;grid-template-columns:16px 150px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:46px;padding:8px 16px;cursor:pointer;list-style:none;font-size:14px}.fd summary::-webkit-details-marker{display:none}.fd summary:hover{background:var(--panel)}.fd summary b{font-weight:600;font-size:15px}.fd summary .i{color:var(--mut);transition:transform .12s}.fd[open] summary .i{transform:rotate(90deg)}.fd summary:focus-visible{outline-offset:-2px}.sv{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sn{font-size:13px;color:var(--mut);white-space:nowrap}.off summary b{font-weight:400;color:var(--mut)}
-.fb{padding:4px 16px 10px 44px}.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 48px;align-items:start}.fg label.f{grid-template-columns:minmax(0,1fr) 140px}#g,#terms{overflow:hidden;border-radius:0 0 6px 6px}
+.fb{padding:4px 16px 10px 44px}.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 48px;align-items:start}.fg label.f{grid-template-columns:minmax(0,1fr) 140px}#g,#terms{overflow:hidden;border-radius:0 0 10px 10px}
 .fd dl{padding:0 16px 14px 44px;columns:2;column-gap:48px}.fd dl>div{break-inside:avoid;padding-bottom:12px}dl dt{margin:0}
-.find input{height:34px;width:220px;max-width:100%;font:15px "Mona Sans","Noto Sans TC",sans-serif;color:inherit;background:var(--bg);border:1px solid var(--edge);border-radius:6px;padding:0 10px}.find input:focus-visible{outline:2px solid var(--blue)}
+.find input{height:34px;width:220px;max-width:100%;font:15px "Mona Sans","Noto Sans TC",sans-serif;color:inherit;background:var(--bg);border:1px solid var(--edge);border-radius:10px;padding:0 10px}.find input:focus-visible{outline:2px solid var(--brand)}
 .mr{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 24px;padding:14px 16px;border-top:1px solid var(--line)}header+.mr,.mr:first-child{border-top:0}.mr h3{margin:5px 0 0}.mr ul,.mr p{margin:0;padding-left:0;max-width:52em}.mr ul{list-style:none}.mr p{padding-top:5px}.mr .c2{columns:2;column-gap:32px;max-width:none}.mr .c2 li{break-inside:avoid;margin:0;padding:5px 0}
-#cashT .tp::after{inset:-7px 0}.tag{display:inline-block;margin-left:10px;padding:0 8px;font-size:13px;font-weight:400;border:1px solid var(--blue);color:var(--blue);border-radius:6px}.n{min-width:20px;padding:0 6px;font-size:13px;line-height:20px;text-align:center;border-radius:6px;background:var(--blue);color:light-dark(#fff,#0d1117);font-weight:600}
+#cashT .tp::after{inset:-7px 0}.tag{display:inline-block;margin-left:10px;padding:0 8px;font-size:13px;font-weight:400;border:1px solid var(--brand);color:var(--brand);border-radius:10px}.n{min-width:20px;padding:0 6px;font-size:13px;line-height:20px;text-align:center;border-radius:10px;background:var(--brand);color:light-dark(#fff,#0d1117);font-weight:600}
 #saved{width:auto;min-width:100%}#saved :is(th,td){padding:9px 16px;text-align:right;min-width:132px}#saved :is(th[scope=row],thead td){position:sticky;left:0;z-index:1;background:var(--bg);text-align:left;font-size:14px;white-space:normal}#saved thead tr :is(th[scope=col],td){background:var(--panel);vertical-align:top;color:var(--ink)}#saved thead b{font-size:15px;font-weight:600}#saved small{display:block;font-size:13px;color:var(--mut)}#saved .row{justify-content:end;flex-wrap:nowrap;margin-top:6px}#saved .row button{min-height:30px;padding:0 10px;font-size:13px}#saved .on :is(td,th){font-weight:600}#saved .sep>*{border-top:2px solid var(--line)}#saved tbody tr:last-child>*{border-bottom:0}
-.hb{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 62px;gap:10px;align-items:center;padding:7px 0;font-size:14px;line-height:1.35}.hb .t{height:12px;background:var(--panel);border-radius:0 3px 3px 0}.hb .t i{display:block;height:100%;background:var(--blue);border-radius:0 3px 3px 0}.hb b{text-align:right;font-weight:600}
-.pol{display:grid;grid-template-columns:24px minmax(0,1fr) 128px minmax(0,300px);gap:6px 20px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}.pol:first-child{border-top:0}.pol.on{box-shadow:inset 3px 0 var(--blue)}.pb{display:flex;height:8px;margin-top:6px;background:var(--panel);width:100%}.pb i{display:block}.pol input[type=checkbox]{width:20px;height:20px;accent-color:var(--blue)}.pol strong,.pol b{font-weight:600}.pol .r{text-align:right;font-size:14px}.pol small{display:block;color:var(--mut);line-height:1.45}
-.none{border:1px dashed var(--edge);border-radius:6px;padding:28px 20px;margin-top:14px}
-.tp{all:unset;box-sizing:border-box;position:relative;display:inline-grid;place-items:center;width:22px;height:22px;margin:-5px 0 -1px 3px;vertical-align:middle;border-radius:50%;color:var(--mut);cursor:pointer}.tp::after{content:"";position:absolute;inset:-7px}.tp:hover,.tp.on{color:var(--blue);background:light-dark(#ddf4ff,#12263f)}.tp:focus-visible{outline:2px solid var(--blue)}.tp .i{margin:0!important}
-#term{position:absolute;z-index:8;width:min(340px,calc(100vw - 24px));background:var(--bg);border:1px solid var(--edge);border-radius:6px;padding:12px 16px 14px;box-shadow:0 4px 12px rgba(31,35,40,.14)}.th{display:flex;gap:10px;align-items:start;justify-content:space-between}.th h3{margin:4px 0 6px}#termX{min-height:28px;width:28px;padding:0;display:grid;place-items:center;border:0;flex:none}#term p{font-size:15px;margin-bottom:8px}#term a{font-size:14px}
+.hb{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 62px;gap:10px;align-items:center;padding:7px 0;font-size:14px;line-height:1.35}.hb .t{height:12px;background:var(--panel);border-radius:0 3px 3px 0}.hb .t i{display:block;height:100%;background:var(--brand);border-radius:0 3px 3px 0}.hb b{text-align:right;font-weight:600}
+.pol{display:grid;grid-template-columns:24px minmax(0,1fr) 128px minmax(0,300px);gap:6px 20px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}.pol:first-child{border-top:0}.pol.on{box-shadow:inset 3px 0 var(--brand)}.pb{display:flex;height:8px;margin-top:6px;background:var(--panel);width:100%}.pb i{display:block}.pol input[type=checkbox]{width:20px;height:20px;accent-color:var(--brand)}.pol strong,.pol b{font-weight:600}.pol .r{text-align:right;font-size:14px}.pol small{display:block;color:var(--mut);line-height:1.45}
+.none{border:1px dashed var(--edge);border-radius:10px;padding:28px 20px;margin-top:14px}
+.tp{all:unset;box-sizing:border-box;position:relative;display:inline-grid;place-items:center;width:22px;height:22px;margin:-5px 0 -1px 3px;vertical-align:middle;border-radius:50%;color:var(--mut);cursor:pointer}.tp::after{content:"";position:absolute;inset:-7px}.tp:hover,.tp.on{color:var(--brand);background:light-dark(#dff2f4,#143940)}.tp:focus-visible{outline:2px solid var(--brand)}.tp .i{margin:0!important}
+#term{position:absolute;z-index:8;width:min(340px,calc(100vw - 24px));background:var(--bg);border:1px solid var(--edge);border-radius:10px;padding:12px 16px 14px;box-shadow:0 4px 12px rgba(31,35,40,.14)}.th{display:flex;gap:10px;align-items:start;justify-content:space-between}.th h3{margin:4px 0 6px}#termX{min-height:28px;width:28px;padding:0;display:grid;place-items:center;border:0;flex:none}#term p{font-size:15px;margin-bottom:8px}#term a{font-size:14px}
 .dm{display:flex;gap:8px 14px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:15px}dl{margin:0;display:block!important}dt{font-weight:600;margin-top:10px}dd{margin:2px 0 0;font-size:14px;color:var(--mut)}
-@media(max-width:600px){#term{position:fixed;inset:auto 0 0;width:auto;border-width:1px 0 0;border-radius:6px 6px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom,0px))}#termX{width:44px;min-height:44px;margin:-8px -10px 0 0}}
-#tip{position:fixed;pointer-events:none;background:#1f2328;color:#fff;border:1px solid #3d444d;border-radius:6px;font-size:13px;line-height:1.5;padding:8px 10px;z-index:9;white-space:pre;display:none}
-@media(max-width:940px){.ov{display:block}.cond{border:1px solid var(--edge);border-radius:6px;margin:4px 0 22px}.cond summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;padding:8px 14px;cursor:pointer;list-style:none;font-weight:600}.cond summary::-webkit-details-marker{display:none}.cond summary small{display:block;font-weight:400;color:var(--mut)}.cond[open] summary .i{transform:rotate(180deg)}.cond>div{padding:6px 14px 8px}.in,select{height:44px}.in input,select{font-size:16px}button{min-height:44px}.sw button{min-height:38px}.isx .ex{min-height:36px}.pr>button{position:relative}.pr>button::after{content:"";position:absolute;inset:-14px}}
-@media(max-width:940px) and (min-width:601px){#q{columns:2;column-gap:28px}#q label{break-inside:avoid}#q h3{column-span:all}}
-@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}.wrap{padding-inline:16px}.res .wrap{gap:0 5px;justify-content:space-between;font-size:13px;min-height:52px;line-height:1.35}.res .mut{white-space:nowrap}.res b{display:block;margin:0;font-size:15px}.res .st{margin:0;font-size:13px}.res .st span:last-child{white-space:normal;max-width:3.2em}
+@media(max-width:600px){#term{position:fixed;inset:auto 0 0;width:auto;border-width:1px 0 0;border-radius:10px 6px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom,0px))}#termX{width:44px;min-height:44px;margin:-8px -10px 0 0}}
+#tip{position:fixed;pointer-events:none;background:#1f2328;color:#fff;border:1px solid #3d444d;border-radius:10px;font-size:13px;line-height:1.5;padding:8px 10px;z-index:9;white-space:pre;display:none}
+@media(max-width:940px){.in,select{height:44px}.in input,select{font-size:16px}button{min-height:44px}.sw button{min-height:38px}.pr>button{position:relative}.pr>button::after{content:"";position:absolute;inset:-14px}}
+@media(max-width:940px){.kp,.duo{grid-template-columns:minmax(0,1fr)}#mine{grid-template-columns:repeat(2,minmax(0,1fr))}.ch{order:0}}
+@media(max-width:700px){.sg{grid-template-columns:minmax(0,1fr);gap:20px}.band{padding:26px 0 84px}.band h1{font-size:28px}.band p{font-size:16px}.hill circle{display:none}.hill{opacity:.5;width:62%;bottom:46px}.card{padding:18px 16px 20px;margin-inline:-4px}#prog button{font-size:13px;line-height:1.35}#prog i{display:block}.stp h2{font-size:23px}.nx{flex-wrap:wrap}.nx button{flex:1}#next{min-width:0}.nx span{flex-basis:100%;margin:0;text-align:center}.rs{padding-bottom:80px}.ks{gap:12px}.k{padding:14px}.k b{font-size:23px}.or b{font-size:19px}.or{gap:8px}.tryb{padding:18px 16px;margin-inline:-4px}#q label.f{grid-template-columns:minmax(0,1fr) 146px}.two{grid-template-columns:minmax(0,1fr)}.wrap{padding-inline:16px}.res .wrap{gap:0 5px;justify-content:space-between;font-size:13px;min-height:52px;line-height:1.35}.res .mut{white-space:nowrap}.res b{display:block;margin:0;font-size:15px}.res .st{margin:0;font-size:13px}.res .st span:last-child{white-space:normal;max-width:3.2em}
 .ru{grid-template-columns:minmax(0,1fr)}.ru p{grid-column:1}.hd{display:none}.pr{grid-template-columns:16px minmax(0,1fr) auto;padding:12px 14px}.pr .ev,.pr .mo{grid-column:2/-1}.pr .as{grid-column:3;grid-row:1}.end .ev{grid-column:2}.as small{display:inline;font-weight:400;font-size:13px;color:var(--mut);margin-right:6px}.yr{padding-left:14px;padding-right:14px}
 .pol{grid-template-columns:24px minmax(0,1fr) 112px;gap:8px 10px;padding-inline:14px}.pol .r{grid-column:2/-1;text-align:left}.ask,.fg,.mr{grid-template-columns:minmax(0,1fr)}.fd dl,.mr .c2{columns:1}.fd summary{grid-template-columns:16px minmax(0,1fr) auto;gap:2px 10px;padding-inline:14px}.sv{grid-column:2/-1;grid-row:2}.fb,.fd dl{padding-inline:14px}.mr{padding-inline:14px}#own{display:block}#own label{min-height:44px}#saved :is(th,td){min-width:122px;padding-inline:12px}#saved :is(th[scope=row],thead td){min-width:104px;width:104px}#saved .row button{min-height:44px}.find,.find input{width:100%}.find input{height:44px;font-size:16px}.tag{margin-left:5px;padding:0 5px}#cashT :is(th,td){padding-left:8px}#cashT th{white-space:normal}.hb{grid-template-columns:minmax(0,9em) minmax(0,1fr) 54px}.box>header{padding-inline:14px}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}*{transition:none!important}}
@@ -84,15 +98,30 @@ select{height:36px;width:100%;font:15px "Mona Sans","Noto Sans TC",sans-serif;ba
 <div class="err" id="err" role="alert" hidden><h2>這組條件算不出結果</h2><p id="errP"></p><div class="row"><button class="p" id="retry">重新計算</button><button id="undo2">復原上一步</button></div></div>
 <div class="demo" id="noSave" style="margin:20px 0 0" hidden>這個瀏覽器不允許儲存資料。你仍可試算，但關閉頁面後數字會消失。</div>
 
-<section role="tabpanel" id="overview" aria-labelledby="t-overview" tabindex="-1"><div class="ov">
-<div class="hero"><div class="demo dm" id="demo" hidden><span id="demoT"></span><button id="fill">填我的數字</button></div><h1 id="title" data-c>退休需要多少錢</h1><ul class="say" id="say" data-c><li><span></span><span class="mut">正在模擬 5,000 種未來，約需 10 秒。</span></li></ul><div id="ruler" data-c></div></div>
-<details class="cond" id="cond"><summary><span>你的條件<small id="condS"></small></span><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary><div><p class="sm mut">看不懂的詞，點旁邊的小燈泡<span data-b="real"></span>就有白話解釋。</p><div id="q"></div><a href="#conditions">查看全部條件</a></div></details>
-<div class="more"><div class="box"><header><h2>退休存摺<span data-b="book"></span></h2><div class="sw" id="swS" role="group" aria-label="存摺情境"><button data-sc="0" aria-pressed="true">平均</button><button data-sc="1" aria-pressed="false">條件變差</button></div><span data-b="low" id="lowB"></span><div class="sw" role="group" aria-label="顯示方式"><button data-vw="0" aria-pressed="true">存摺</button><button data-vw="1" aria-pressed="false">走勢圖</button></div></header>
+<section role="tabpanel" id="overview" aria-labelledby="t-overview" tabindex="-1">
+<div id="ask"><div class="band"><div><h1>你的錢，夠用到幾歲？</h1><p>回答 4 組問題，看看退休要準備多少、還差多少。</p></div><svg class="hill" viewBox="0 0 420 150" aria-hidden="true"><circle cx="292" cy="40" r="17" fill="var(--sun)"/><path d="M0 150C90 132 150 104 214 58c18-13 38-13 56 0 52 38 94 72 150 92z" fill="var(--h1)"/><path d="M0 150c100-6 176-26 240-56 20-9 36-8 54 2 40 24 80 44 126 54z" fill="var(--h2)"/></svg></div>
+<div class="card"><ol id="prog" aria-label="步驟"></ol><div id="q"></div><div class="nx"><button type="button" id="prev">上一步</button><button type="button" class="p" id="next" data-go>下一步</button><span class="mut sm" id="stepN"></span></div></div>
+<p class="sm mut askn">不用登入，數字只存在你的瀏覽器。看不懂的詞，點旁邊的小燈泡<span data-b="real"></span>。沒改的格子會照上面的數字計算。<button type="button" class="lk" id="peek">先看範例結果</button></p></div>
+<div id="result" hidden><div class="band rs"><div class="demo dm" id="demo" hidden><span id="demoT"></span><button id="fill">填我的數字</button></div>
+<h1 id="verd" tabindex="-1" data-c>正在算你的結果</h1><p id="title" data-c>大約需要 10 秒。</p><p class="st2" id="st2"><span class="spin"></span><span id="st2T">正在模擬 5,000 種未來</span></p></div>
+<div class="kp"><div class="ks">
+<div class="k"><span>假設都猜對時，錢可以用到<span data-b="avg"></span></span><b id="k1" data-c>…</b><small id="k1s" data-c></small></div>
+<div class="k"><span>退休時要準備<span data-b="need"></span></span><b id="k2" data-c>…</b><small id="k2s" data-c></small></div>
+<div class="k wd"><span>成功機率<span data-b="suc"></span></span><div class="mt"><b id="k3" data-c>…</b><div class="t" id="k3t" aria-hidden="true"></div></div><small id="k3s" data-c></small></div>
+<div class="k wd or"><div><span id="k4n">每月至少投資</span><b id="k4" data-c>…</b><small id="k4s" data-c></small></div><em id="orT">或</em><div id="k5w"><span id="k5n">現在一次多投入</span><b id="k5" data-c>…</b><small id="k5s" data-c></small></div></div></div>
+<div class="k ch"><h2>你的資產，一生怎麼變化</h2><div class="lg2"><span><i style="background:var(--l1)"></i>假設都猜對</span><span><i style="background:var(--l2)"></i>條件變差<span data-b="low"></span></span></div><svg class="c" id="lifeC" height="330" tabindex="0" role="img" aria-label="各年齡的資產，可用左右方向鍵逐年查看" data-c></svg><p class="sm mut" id="lifeR" aria-live="polite"></p></div></div>
+<div class="mb"><h2>你填的條件</h2><div id="mine"></div><p class="sm mut">小孩、房貸、租金等在<a href="#conditions">完整條件</a>填。</p></div>
+<div class="duo"><section><h2>怎麼看這個結果</h2><ul class="say" id="say" data-c><li><span></span><span class="mut">正在模擬 5,000 種未來，約需 10 秒。</span></li></ul></section>
+<section class="tryb"><h2>試試看，改一點差多少</h2><p class="mut sm">拉動看看成功機率怎麼變，不會改到你填的條件。</p><div id="try"></div><p class="tr" id="tryR" role="status">計算中</p><div class="row"><button type="button" class="p" id="tryA" disabled>套用這組數字</button><button type="button" id="tryX" disabled>還原</button></div></section></div>
+<h2 class="sh">人生每個階段，錢從哪裡來</h2><p class="mut">一列是一段人生，點開可以看每一年。</p>
+<div class="box"><header><h2>退休存摺<span data-b="book"></span></h2><div class="sw" id="swS" role="group" aria-label="存摺情境"><button data-sc="0" aria-pressed="true">平均</button><button data-sc="1" aria-pressed="false">條件變差</button></div><span data-b="low" id="lowB"></span><div class="sw" role="group" aria-label="顯示方式"><button data-vw="0" aria-pressed="true">存摺</button><button data-vw="1" aria-pressed="false">走勢圖</button></div></header>
 <div id="vBook"><div class="pr hd"><span></span><span>年齡</span><span>這段期間</span><span>期初每月（今日幣值）<span data-b="real"></span></span><span class="as" style="font-weight:400">期初資產</span></div><div id="book" data-c><div class="wait"><span class="spin"></span>正在計算每一年的收支</div></div><div class="leg" id="cl"></div></div>
 <div id="vFan" class="chart" hidden><svg class="c" id="fan" height="320" tabindex="0" role="img" aria-label="各年齡資產走勢，可用左右方向鍵逐年查看" data-c></svg><p id="fanR" aria-live="polite"></p><p class="sm mut" style="margin:4px 0 6px;max-width:none">線是中位數，色帶是 5,000 種未來的中間八成。金額已扣除通膨，不含尚未領取的勞退專戶。<span data-b="fan"></span></p></div></div>
 <p class="sm mut" id="bookN" style="margin:10px 0 0;max-width:none"></p>
-<div class="two"><section><h3>假設猜錯會怎樣<span data-b="pt"></span></h3><table id="sens" data-c></table><p class="sm mut" style="margin-top:8px">每列只改寫明的條件。通膨提高時，投資報酬沒有跟著提高，所以那兩列偏悲觀。</p></section>
-<section><h3 id="gapT">可以調整的空間</h3><table id="lev" data-c></table><p class="sm mut" id="gapP" style="margin-top:8px"></p></section></div></div></div></section>
+<h2 class="sh">想看更細</h2><div class="box" id="more">
+<details class="fd"><summary><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg><b>需要與預計</b><span class="sv">兩個金額的範圍，畫在同一把尺上</span></summary><div class="fb"><div id="ruler" data-c></div></div></details>
+<details class="fd"><summary><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg><b>假設猜錯會怎樣</b><span class="sv">報酬、通膨、長照各改一點，結果差多少</span></summary><div class="fb"><table id="sens" data-c></table><p class="sm mut" style="margin-top:8px">每列只改寫明的條件。通膨提高時，投資報酬沒有跟著提高，所以那兩列偏悲觀。</p></div></details>
+<details class="fd"><summary><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg><b id="gapT">可以調整的空間</b><span class="sv">退休年齡、每月投資、生活費各能改到多少</span></summary><div class="fb"><table id="lev" data-c></table><p class="sm mut" id="gapP" style="margin-top:8px"></p></div></details></div></div></section>
 
 <section role="tabpanel" id="conditions" aria-labelledby="t-conditions" tabindex="-1" hidden><div class="hd2"><div><h2>完整條件</h2><p class="mut">只看和你有關的，其他維持預設就好。改任何一格，全站會重新計算並存在這個瀏覽器。</p></div><div class="row"><button id="undo">復原上一步</button><button id="reset">全部還原範例</button></div></div>
 <div class="ask"><fieldset><legend>你有這些情況嗎？</legend><div id="own"></div><p class="sm mut">有就勾選，會打開要填的欄位。取消勾選會把那一組的金額和人數改成 0。</p></fieldset>
@@ -273,11 +302,13 @@ const needed=(p,paths)=>solve(A=>rate(p,paths,A),0,5e8,p.target,20);
 {
 const $=i=>document.getElementById(i),KEY='retire-tw-v1';
 // [id, 名稱, 單位, 預設, 最小, 最大, 說明]；單位 % 與 萬 會換算
+// 前四組是總覽的四個步驟：[問題, 說明, 欄位]
 const G=[
-['q','',[['age','目前年齡','歲',35,18,90],['ret','退休年齡','歲',62,30,90],['assets','現有投資資產','萬',150,0,1e5,'股票、ETF、基金與存款'],['save','每月可投資金額','元',20000,0,1e7,'定期定額，不含租金與勞退自提'],['spend','退休後每月生活費','元',40000,0,1e7,'今日幣值，全家合計'],['target','希望的成功機率','%',85,50,99]]],
-['two','',[['couple','家庭狀況','s',0,[['0','單身'],['1','夫妻']]],['sAge','配偶年齡','歲',35,18,90],['salary','目前月薪','元',60000,0,1e7],['sSalary','配偶月薪','元',0,0,1e7],['labSal','勞保平均投保薪資','元',45800,0,45800,'最高 60 個月平均，上限 45,800'],['labYears','已有勞保年資','年',10,0,50],['sLabSal','配偶投保薪資','元',45800,0,45800],['sLabYears','配偶勞保年資','年',8,0,50],['pen','勞退專戶累積','萬',40,0,1e4],['sPen','配偶勞退累積','萬',0,0,1e4],['emergency','緊急預備金','萬',30,0,1e4,'另外存放、不投資，最後才動用']]],
-['key','',[['rTw','台股含息年報酬','%',7,-5,20,'1988 到 2025 年約 9.8%，預設打折'],['rUs','美股含息年報酬（美元）','%',8,-5,20,'同期約 11.5%，預設打折'],['inf','每年通膨','%',2,-1,15,'同期平均約 1.7%'],['ltcY','長照年數','年',7,0,30,'假設一定會發生，從 85 歲開始；填 0 表示不計'],['ltc','長照每月費用','元',45000,0,1e6,'每人，今日幣值；重度約 3 到 6 萬']]],
-['個人與家庭','',[['end','規劃到幾歲','歲',95,60,110],['goal','退休金的用法','s',0,[['0','可以花完'],['1','保留退休時的本金']]],['legacy','至少留下','萬',0,0,1e5,'選「可以花完」時適用，今日幣值']]],
+['你想什麼時候退休？','先想像一下退休的樣子。物價上漲會另外算，花費用現在的物價填就好。',[['age','目前年齡','歲',35,18,90],['ret','退休年齡','歲',62,30,90],['end','規劃到幾歲','歲',95,60,110,'錢要用到幾歲。活得比想像久很常見，不確定就留 95'],['spend','退休後每月生活費','元',40000,0,1e7,'全家合計。醫療和長照另外算']]],
+['你現在準備了多少？','大概的數字就可以，之後隨時能改。',[['assets','現有投資資產','萬',150,0,1e5,'股票、ETF、基金與存款'],['save','每月可投資金額','元',20000,0,1e7,'定期定額，不含租金與勞退自提'],['salary','目前月薪','元',60000,0,1e7],['emergency','緊急預備金','萬',30,0,1e4,'另外存放、不投資，最後才動用']]],
+['你有哪些退休金？','勞保和勞退是兩筆不同的錢。沒有的就填 0。',[['couple','家庭狀況','s',0,[['0','單身'],['1','夫妻']]],['labSal','勞保平均投保薪資','元',45800,0,45800,'最高 60 個月平均，上限 45,800'],['labYears','已有勞保年資','年',10,0,50],['pen','勞退專戶累積','萬',40,0,1e4],['sAge','配偶年齡','歲',35,18,90],['sSalary','配偶月薪','元',0,0,1e7],['sLabSal','配偶投保薪資','元',45800,0,45800],['sLabYears','配偶勞保年資','年',8,0,50],['sPen','配偶勞退累積','萬',0,0,1e4]]],
+['你想估得多保守？','這一步不確定可以都不改，已經放好預設值。',[['target','希望的成功機率','%',85,50,99],['rTw','台股含息年報酬','%',7,-5,20,'1988 到 2025 年約 9.8%，預設打折'],['rUs','美股含息年報酬（美元）','%',8,-5,20,'同期約 11.5%，預設打折'],['inf','每年通膨','%',2,-1,15,'同期平均約 1.7%'],['ltcY','長照年數','年',7,0,30,'假設一定會發生，從 85 歲開始；填 0 表示不計'],['ltc','長照每月費用','元',45000,0,1e6,'每人，今日幣值；重度約 3 到 6 萬']]],
+['個人與家庭','',[['goal','退休金的用法','s',0,[['0','可以花完'],['1','保留退休時的本金']]],['legacy','至少留下','萬',0,0,1e5,'選「可以花完」時適用，今日幣值']]],
 ['薪資與儲蓄','',[['wageG','薪資與投資金額年成長','%',2,-5,15]]],
 ['股票、ETF 與股息','',[['us','美股占股票比例','%',40,0,100],['fx','美元對台幣每年變動','%',0,-5,5],['yTw','台股殖利率','%',3.5,0,12,'高股息 ETF 可調高；總報酬不變'],['yUs','美股殖利率','%',1.3,0,12],['divOut','退休前的股息','s',0,[['0','再投入'],['1','領出花用']]],['divN','每年領息筆數','筆',8,1,100,'單筆達 2 萬元才扣補充保費'],['feeTw','台股 ETF 內扣費用','%',.4,0,3],['feeUs','美股 ETF 內扣費用','%',.2,0,3]]],
 ['現金與股災策略','',[['cash','平常現金比例','%',10,0,90],['strat','現金怎麼用','s',1,[['1','股災分批進場'],['0','固定比例再平衡']]],['d1','跌多少投入第一份','%',20,5,80,'現金分三份，回到接近前高才補回'],['d2','跌多少投入第二份','%',30,5,85],['d3','跌多少投入第三份','%',40,5,90],['rCash','現金利率','%',1.5,0,10]]],
@@ -296,25 +327,18 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const load=d=>{if(!d||typeof d!=='object')return;for(const k in DEF)if(d.S&&isFinite(d.S[k])&&d.S[k]!==null)S[k]=+d.S[k];if(Array.isArray(d.saved))saved=d.saved.slice(0,4);if(Array.isArray(d.seen))d.seen.forEach(k=>CORE.includes(k)&&seen.add(k));for(const k of CORE)if(S[k]!==DEF[k])seen.add(k);if(Array.isArray(d.own))d.own.forEach(k=>OWN.some(o=>o[0]===k)&&own.add(k))};
 const inp=f=>f[2]==='s'?`<select id="${f[0]}" aria-label="${f[1]}">${f[4].map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select>`:`<div class="in"><input id="${f[0]}" type="text" inputmode="decimal" autocomplete="off" aria-label="${f[1]}"><span>${f[2]==='萬'?'萬元':f[2]}</span></div>`;
 // 前兩步的數字一開始是範例。seen 記住使用者改過或按了「照用」的欄位
-const MOVED={'個人與家庭':'單身或夫妻、配偶年齡','薪資與儲蓄':'月薪與緊急預備金','股票、ETF 與股息':'台股與美股報酬','勞保與國民年金':'投保薪資與勞保年資','勞退新制':'勞退專戶累積','醫療與長照細項':'長照年數與每月費用'};
-const CORE=[...G[0][2],...G[1][2]].map(f=>f[0]),SP=new Set(['sAge','sSalary','sLabSal','sLabYears','sPen','sLabClaim','sNpYears','sPenSelf']);
+const STEPS=4,STEPN=['退休時間','目前準備','退休金','保守程度'];
+// 拉桿的範圍 [最小, 最大, 間隔]，只影響拉桿；要填更大的數字可以直接打
+const RG={age:[18,80,1],ret:[40,80,1],end:[75,110,1],spend:[0,150000,1000],assets:[0,5000,10],save:[0,100000,500],salary:[0,200000,1000],emergency:[0,300,5],labSal:[0,45800,100],labYears:[0,45,1],pen:[0,600,5],sAge:[18,80,1],sSalary:[0,200000,1000],sLabSal:[0,45800,100],sLabYears:[0,45,1],sPen:[0,600,5],target:[50,99,1],rTw:[0,12,.5],rUs:[0,14,.5],inf:[0,6,.25],ltcY:[0,15,1],ltc:[0,120000,1000]};
+// 移到總覽的欄位：[說明, 第幾步]
+const MOVED={'個人與家庭':['單身或夫妻、配偶年齡',2],'薪資與儲蓄':['月薪與緊急預備金',1],'股票、ETF 與股息':['台股與美股報酬',3],'勞保與國民年金':['投保薪資與勞保年資',2],'勞退新制':['勞退專戶累積',2],'醫療與長照細項':['長照年數與每月費用',3]}
+const CORE=[...G[0][2],...G[1][2],...G[2][2],G[3][2][0]].map(f=>f[0]).filter(k=>k!=='end'),SP=new Set(['sAge','sSalary','sLabSal','sLabYears','sPen','sLabClaim','sNpYears','sPenSelf']);
 // 不是每個人都有的三組：沒勾選就收起來，但隨時能打開。第三項是「有」的判斷欄位，取消勾選時歸零
 const OWN=[['子女與父母','有小孩或父母要養',['kid','kids','par','pars']],['房貸與其他負債','有房貸或其他貸款',['homeLoan','debt']],['租金與房產','有房子出租',['rent','rentLoan','prop']]];
 let seen=new Set(),own=new Set(),dirty=false;
 const has=o=>own.has(o[0])||o[2].some(k=>S[k]!=0);
 const pending=()=>CORE.filter(k=>!seen.has(k)&&(S.couple==1||!SP.has(k)));
 const past=()=>({S:{...S},seen:[...seen],own:[...own]}),back=()=>{const o=undo.pop();S=o.S;seen=new Set(o.seen);own=new Set(o.own);show();go()};
-const STEPB=i=>`<div class="row stepb"><button type="button" class="p" data-go hidden>更新結果</button>${i<2?`<button type="button" data-rest="${i}"></button>`:''}</div>`;
-function marks(){
- const pe=pending(),n=pe.length;
- for(const k of CORE)$(k).closest('label').classList.toggle('isx',pe.includes(k));
- for(const b of document.querySelectorAll('[data-rest]')){const m=pe.filter(k=>G[b.dataset.rest][2].some(f=>f[0]===k)).length;b.hidden=!m;b.textContent=`其餘 ${m} 格照用範例`}
- for(const e of document.querySelectorAll('#q label,#g label')){const c=e.querySelector('input,select');if(c&&SP.has(c.id))e.hidden=S.couple!=1}
- groups();
- $('demo').hidden=!n;$('demoT').textContent=n===CORE.filter(k=>S.couple==1||!SP.has(k)).length?'這是範例的結果，還不是你的。填完前兩步，就能看到自己的。':`還有 ${n} 格是範例數字，所以結果還不完全是你的。`;$('fill').textContent=n>=12?'填我的數字':'填下一格';
- $('condS').textContent=n?`還有 ${n} 格是範例`:`${S.age} 歲，${S.ret} 歲退休，每月投資 ${(+S.save).toLocaleString()} 元`;
- $('labHint').hidden=!(S.salary>0&&S.labSal>S.salary*1.06);
- for(const b of document.querySelectorAll('[data-go]'))b.hidden=!dirty}
 const val=(k,s=S)=>{const f=F[k];return !f?(s[k]?'開':'關'):f[2]==='s'?f[4].find(o=>o[0]==s[k])?.[1]??'':(+s[k]).toLocaleString('en-US',{maximumFractionDigits:3})+(/^[%]$/.test(f[2])?'%':' '+(f[2]==='萬'?'萬元':f[2]))};
 // 收合時也看得到目前填了什麼
 function groups(){
@@ -324,15 +348,41 @@ function groups(){
  for(const b of document.querySelectorAll('[data-pre]'))b.setAttribute('aria-pressed',Object.entries(PRE[b.dataset.pre]).every(([k,v])=>S[k]===v));
  const n=POL.filter(p=>S[p[0]]).length;$('polN').hidden=!n;$('polN').textContent=n;$('polN').setAttribute('aria-label',`已套用 ${n} 項`);$('polS').textContent=n?`目前套用 ${n} 項，全站的結果都已包含。`:'目前都沒有套用。';
  for(const p of POL)$(p[0]).closest('.pol').classList.toggle('on',!!S[p[0]])}
-// 填前兩步時先不算，離開表單或按「更新結果」才一起算
-function hold(){dirty=true;job++;store();busy(true);$('spin').hidden=true;$('err').hidden=true;$('state').textContent='等你填完';document.querySelectorAll('[data-c],#pol .r').forEach(e=>e.classList.add('stale'));marks()}
-const fld=f=>`<label class="f"><span>${f[1]}${bulb(f[0])}</span>${inp(f)}${(f[2]==='s'?f[5]:f[6])?`<i>${f[2]==='s'?f[5]:f[6]}</i>`:''}${CORE.includes(f[0])?`<button type="button" class="ex" data-ex="${f[0]}" aria-label="${f[1]}目前是範例，照用這個數字">範例，照用</button>`:''}${f[0]==='labSal'?'<i class="er" id="labHint" hidden>比你的月薪高不少，請再確認。填太高會高估勞保年金。</i>':''}</label>`;
+const chip=(k,t)=>`${t||F[k][1]} ${val(k)}`;
+function marks(){
+ const pe=pending(),n=pe.length;
+ for(const k of CORE)$(k).closest('label').classList.toggle('isx',pe.includes(k));
+ for(const e of document.querySelectorAll('#q label.f,#g label')){const c=e.querySelector('.in input,select');if(c&&SP.has(c.id))e.hidden=S.couple!=1}
+ for(const e of document.querySelectorAll('[data-r]')){const[a,b]=RG[e.dataset.r],v=S[e.dataset.r];e.value=v;e.style.setProperty('--v',Math.max(0,Math.min(100,(v-a)/(b-a)*100))+'%')}
+ groups();
+ $('demo').hidden=!n;$('demoT').textContent=n===CORE.filter(k=>S.couple==1||!SP.has(k)).length?'這是範例的結果，還不是你的。':`還有 ${n} 格是範例數字，所以結果還不完全是你的。`;$('fill').textContent=n>=12?'填我的數字':'繼續填';
+ const t=[`${S.age} 歲，${S.ret} 歲退休，每月花 ${val('spend')}`,`${chip('assets','資產')}，每月投資 ${val('save')}`,`${val('couple')}，${chip('labYears','勞保')}，${chip('pen','勞退')}`,`目標 ${val('target')}，通膨 ${val('inf')}，${S.ltcY>0?chip('ltcY','長照'):'不計長照'}`];
+ t.forEach((x,i)=>$('mine'+i).textContent=x);
+ $('labHint').hidden=!(S.salary>0&&S.labSal>S.salary*1.06)}
+let mode='ask',stp=0;
+// 總覽有兩個畫面：ask 一次問一組問題，result 看結果
+function view(m,i=stp,focus=true){
+ mode=m;stp=i;document.body.dataset.mode=m;$('ask').hidden=m!=='ask';$('result').hidden=m!=='result';
+ document.querySelectorAll('.stp').forEach((e,j)=>e.hidden=j!==i);
+ document.querySelectorAll('#prog button').forEach((e,j)=>{e.classList.toggle('done',j<i);j===i?e.setAttribute('aria-current','step'):e.removeAttribute('aria-current')});
+ $('prev').hidden=i===0;$('next').textContent=i===STEPS-1?'看我的結果':'下一步';$('stepN').textContent=`第 ${i+1} 步，共 ${STEPS} 步`;
+ if(focus){scrollTo(0,0);(m==='ask'?document.querySelectorAll('.stp h2')[i]:$('verd')).focus({preventScroll:true})}
+ if(m==='result'){fan();life()}}
+function next(){
+ for(const f of G[stp][2])if(CORE.includes(f[0])&&(S.couple==1||!SP.has(f[0])))seen.add(f[0]);store();marks();
+ if(stp<STEPS-1)return view('ask',stp+1);
+ $('result').classList.add('intro');view('result',0);if(dirty)go()}
+// 填問題時先不算，看結果或離開表單才一起算
+function hold(){dirty=true;job++;store();busy(true);$('spin').hidden=true;$('err').hidden=true;ST('等你填完');document.querySelectorAll('[data-c],#pol .r').forEach(e=>e.classList.add('stale'));marks()}
+function ST(t){$('state').textContent=t;$('st2').hidden=t==='已更新';$('st2T').textContent=t.startsWith('計算中')?t.replace('計算中','正在模擬 5,000 種未來'):t}
+const fld=f=>`<label class="f" for="${f[0]}"><span>${f[1]}${bulb(f[0])}</span>${inp(f)}${(f[2]==='s'?f[5]:f[6])?`<i>${f[2]==='s'?f[5]:f[6]}</i>`:''}${G.slice(0,STEPS).some(g=>g[2].includes(f))&&RG[f[0]]?`<input type="range" data-r="${f[0]}" min="${RG[f[0]][0]}" max="${RG[f[0]][1]}" step="${RG[f[0]][2]}" aria-label="${f[1]}拉桿">`:''}${f[0]==='labSal'?'<i class="er" id="labHint" hidden>比你的月薪高不少，請再確認。填太高會高估勞保年金。</i>':''}</label>`;
 const TERMS=[["看懂結果",[["成功機率","電腦用過去 38 年的漲跌，拼出 5,000 種可能的未來。88% 就是其中約 4,400 種，錢能用到你規劃的歲數。它不是保證，前提是你填的假設都差不多正確。","suc"],
 ["平均與條件變差","「平均」是照你填的數字算。「條件變差」是故意把條件調差：投資每年少賺 1 個百分點（例如 7% 變 6%），物價每年多漲 1 個百分點（例如 2% 變 3%）。它不是預測，是看計畫禁不禁得起猜錯。","low"],
 ["百分點","兩個百分比直接相減。7% 變成 6%，就是低 1 個百分點。","pt"],
 ["需要","退休那天要準備好的錢，讓成功機率達到你設定的目標。因為沒人知道未來報酬，所以給一個範圍：報酬好一點就少準備，差一點就多準備。","need"],
 ["預計會有、中位數","照你現在的存法，退休那天大概會有多少。中位數是把 5,000 種結果由少排到多，正中間那一個：一半比它多，一半比它少。","have"],
 ["今日幣值","換算成今天買得到多少東西的金額。物價每年漲 2% 的話，今天 4 萬元的生活，27 年後要花約 6.8 萬元。用今日幣值，你就能直接拿現在的開銷來比。","real"],
+["錢可以用到幾歲","假設每年都剛好賺到你填的報酬，錢能用到幾歲。真實的股市有漲有跌，所以要和成功機率一起看：成功機率已經把股災算進去。","avg"],
 ["退休存摺","把你的一生分成幾段，每段列出每月花多少、錢從哪裡來、開始時有多少資產。點一列可以看每一年的數字。","book"],
 ["賣出資產","年金、股息和租金不夠付生活費時，把股票或 ETF 賣掉一部分來補。","sell"],
 ["走勢圖怎麼看","粗線是正中間的結果。淺藍色範圍包含中間八成的結果，越往右越寬，代表越久以後越難預測。","fan"]]],
@@ -395,14 +445,21 @@ function closeTerm(back){const g=$('term');if(g.hidden)return;g.hidden=true;cons
 function openTerm(b){const k=b.dataset.tip,g=$('term');if(!g.hidden&&tipBy===k)return closeTerm(true);closeTerm();tipBy=k;b.classList.add('on');$('termT').textContent=TM[k][0];$('termP').textContent=TM[k][1];g.hidden=false;g.style.left=g.style.top='';
  if(innerWidth>600){const r=b.getBoundingClientRect(),h=g.offsetHeight,below=r.bottom+8+h<innerHeight;g.style.left=Math.max(12,Math.min(innerWidth-g.offsetWidth-12,r.left-16))+scrollX+'px';g.style.top=(below?r.bottom+8:Math.max(8,r.top-h-8))+scrollY+'px'}
  $('termX').focus({preventScroll:true})}
-function tab(id,focus){closeTerm();if(!TABS.some(t=>t[0]===id))id='overview';for(const[t]of TABS){const b=$('t-'+t),on=t===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$(t).hidden=!on;if(on){const bar=$('tabs');bar.scrollLeft=Math.max(0,b.offsetLeft-bar.offsetLeft-60);if(focus)b.focus({preventScroll:true})}}fan();hist()}
+function tab(id,focus){closeTerm();if(!TABS.some(t=>t[0]===id))id='overview';document.body.dataset.tab=id;for(const[t]of TABS){const b=$('t-'+t),on=t===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$(t).hidden=!on;if(on){const bar=$('tabs');bar.scrollLeft=Math.max(0,b.offsetLeft-bar.offsetLeft-60);if(focus)b.focus({preventScroll:true})}}fan();hist();life()}
 const goTab=(id,f)=>{if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);const y=document.querySelector('.top').offsetHeight;if(scrollY>y)scrollTo(0,y);tab(id,f)};
 function build(){
  $('tabs').innerHTML=TABS.map(t=>`<button role="tab" id="t-${t[0]}" aria-controls="${t[0]}">${icon(t[2])}${t[1]}${t[0]==='policy'?'<span class="n" id="polN" hidden></span>':''}</button>`).join('');
- $('q').innerHTML='<h3>第一步：先填這 6 格</h3>'+G[0][2].map(fld).join('')+STEPB(0)+'<h3>第二步：你的家庭、薪水和退休金</h3><p class="sm mut">沒有的就填 0。房貸、小孩和父母在<a href="#conditions">完整條件</a>填。</p>'+G[1][2].map(fld).join('')+STEPB(1)+'<h3>影響最大的 5 個假設</h3><p class="sm mut">不確定可以先不改，已放入預設值。</p>'+G[2][2].map(fld).join('')+STEPB(2);
+ $('prog').innerHTML=STEPN.map((n,i)=>`<li><button type="button" data-step="${i}"><i>${i+1}</i>${n}</button></li>`).join('');
+ $('q').innerHTML=G.slice(0,STEPS).map(g=>`<div class="stp" role="group"><h2 tabindex="-1">${g[0]}</h2><p class="mut">${g[1]}</p><div class="sg">${g[2].map(fld).join('')}</div></div>`).join('');
+ $('mine').innerHTML=STEPN.map((n,i)=>`<button type="button" data-step="${i}"><b>${n}</b><span id="mine${i}"></span><u>修改</u></button>`).join('');
+ $('try').innerHTML=TRY.map(([k,n])=>`<label class="f" for="y-${k}"><span>${n}</span><output id="o-${k}"></output><input type="range" id="y-${k}" data-y="${k}"></label>`).join('');
+ for(const e of document.querySelectorAll('[data-r]')){const k=e.dataset.r;
+  e.addEventListener('input',()=>{const[a,b]=RG[k];e.style.setProperty('--v',(e.value-a)/(b-a)*100+'%');$(k).value=(+e.value).toLocaleString('en-US')});
+  e.addEventListener('change',()=>{$(k).value=e.value;$(k).dispatchEvent(new Event('change'))})}
+ for(const e of document.querySelectorAll('[data-y]')){e.addEventListener('input',()=>tryIt(false));e.addEventListener('change',()=>tryIt(true))}
  $('terms').innerHTML=TERMS.map(([n,a])=>`<details class="fd"><summary>${CHEV}<b>${n}</b><span class="sv">${a.slice(0,4).map(x=>x[0]).join('、')}${a.length>4?'等':''}</span><span class="sn">${a.length} 個</span></summary><dl>${a.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl></details>`).join('');for(const e of document.querySelectorAll('[data-b]'))e.innerHTML=bulb(e.dataset.b);
  $('own').innerHTML=OWN.map((o,i)=>`<label><input type="checkbox" id="own${i}">${o[1]}</label>`).join('');
- $('g').innerHTML=G.slice(3).map(g=>`<details class="fd" data-g="${g[0]}"><summary>${CHEV}<b>${g[0]}</b><span class="sv"></span><span class="sn"></span></summary><div class="fb">${MOVED[g[0]]?`<p class="sm mut">${MOVED[g[0]]}在<a href="#overview">總覽</a>填。</p>`:''}<div class="fg">${g[2].map(fld).join('')}</div></div></details>`).join('');
+ $('g').innerHTML=G.slice(STEPS).map(g=>`<details class="fd" data-g="${g[0]}"><summary>${CHEV}<b>${g[0]}</b><span class="sv"></span><span class="sn"></span></summary><div class="fb">${MOVED[g[0]]?`<p class="sm mut">${MOVED[g[0]][0]}在<a href="#overview" data-step="${MOVED[g[0]][1]}">總覽</a>填。</p>`:''}<div class="fg">${g[2].map(fld).join('')}</div></div></details>`).join('');
  OWN.forEach((o,i)=>$('own'+i).addEventListener('change',e=>{const on=e.target.checked,d=document.querySelector(`#g [data-g="${o[0]}"]`),ch=o[2].filter(k=>S[k]!=0);undo.push(past());d.open=on;if(on){own.add(o[0]);store();marks();return}
   own.delete(o[0]);if(ch.length){for(const k of ch)S[k]=0;$('msg').textContent=`已把「${o[0]}」改成 0，可按復原上一步。`;show();go()}else{store();marks()}}));
  $('pol').innerHTML=POL.map(p=>`<div class="pol"><input type="checkbox" id="${p[0]}"><label for="${p[0]}"><strong>${p[1]}</strong>${bulb(p[0])}<small>${p[2]}</small></label>${p[3]?inp(F[p[3]]):'<span></span>'}<div class="r" id="${p[0]}R"></div></div>`).join('');
@@ -423,7 +480,7 @@ function fan(){
  let g='';for(let v=0;v<=mx;v+=st)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${v?w(v):0}</text>`;
  const step=n>45?10:5;for(let a=Math.ceil(p.age/step)*step;a<=p.end;a+=step)if(W>420||a%10===0)g+=`<text x="${X(a-p.age)}" y="${Ht-8}" text-anchor="middle">${a} 歲</text>`;
  const ln=k=>b.map((x,i)=>X(i).toFixed(1)+','+Y(x[k]).toFixed(1)),rx=X(p.ret-p.age),flip=rx>W*.6;
- g+=`<polygon points="${ln(2).concat(ln(0).reverse()).join(' ')}" fill="var(--blue)" opacity=".18"/><polyline points="${ln(1).join(' ')}" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/>
+ g+=`<polygon points="${ln(2).concat(ln(0).reverse()).join(' ')}" fill="var(--brand)" opacity=".18"/><polyline points="${ln(1).join(' ')}" fill="none" stroke="var(--brand)" stroke-width="2.5" stroke-linejoin="round"/>
  <line x1="${rx}" x2="${rx}" y1="${T-6}" y2="${Ht-B}" stroke="var(--ink)" stroke-width="1"/><text x="${rx+(flip?-8:8)}" y="${T+2}" text-anchor="${flip?'end':'start'}" style="fill:var(--ink);font-weight:600">${p.ret} 歲退休</text>`;
  if(last.need!=null)g+=`<circle cx="${rx}" cy="${Y(last.need)}" r="6" fill="var(--red)" stroke="var(--bg)" stroke-width="2"/><text x="${rx-11}" y="${Y(last.need)+5}" text-anchor="end" style="fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:4px">需要約 ${about(last.need)}</text>`;
  g+=`<line id="cx" y1="${T}" y2="${Ht-B}" stroke="var(--mut)" visibility="hidden"/>`;el.innerHTML=g;
@@ -466,7 +523,30 @@ function stages({p,lg,fail}){
  if(p.polCutOn){const t=p.polCutYr-START;if(t>0&&t<T&&lg[t].lab>0&&lg[t-1].lab>0)add(t,'勞保年金減額')}
  if(fail>=0)add(fail,'錢用完');
  const k=Object.keys(ev).map(Number).sort((a,b)=>a-b);return k.map((t,i)=>({t,to:(k[i+1]??T)-1,ev:ev[t]}))}
-let sc=0,opened=new Set(),routes=null;
+let sc=0,opened=new Set(),routes=null,lastP=null;
+// 試試看：用同樣 5,000 種未來重算成功機率，不改使用者填的條件
+const TRY=[['ret','退休年齡'],['save','每月投資'],['spend','退休後每月花費']];
+const tv=()=>Object.fromEntries(TRY.map(([k])=>[k,+$('y-'+k).value]));
+function tryInit(){const p=last.p;for(const[k]of TRY){const e=$('y-'+k),v=p[k],[a,b,c]=RG[k];e.step=k==='ret'?1:c;e.min=k==='ret'?p.age:a;e.max=k==='ret'?Math.min(b,p.end-1):Math.max(b,v*1.5);e.value=v}$('y-save').disabled=p.ret<=p.age;tryIt(true)}
+function tryIt(fin){
+ if(!last||!lastP)return;const p=last.p,v=tv(),near=(k)=>Math.abs(v[k]-p[k])<(+$('y-'+k).step||1),q={...p};let ch=false;
+ for(const[k]of TRY){const e=$('y-'+k),x=near(k)?p[k]:v[k];q[k]=x;if(x!==p[k])ch=true;$('o-'+k).textContent=k==='ret'?x+' 歲':yuan(x);e.style.setProperty('--v',(e.value-e.min)/(e.max-e.min||1)*100+'%')}
+ const r=ch?rate(q,fin?lastP:lastP.slice(0,1000)):last.r.rate,d=(r-last.r.rate)*100;
+ $('tryR').innerHTML=ch?`成功機率 <b>${pc(last.r.rate)}</b> 變成 <b class="${r>=p.target?'g':r>=p.target-.10001?'a':'r'}">${fin?'':'約 '}${pc(r)}</b><small>${Math.abs(d)<.5?'幾乎沒有差別':`${d>0?'增加':'減少'} ${Math.abs(d).toFixed(0)} 個百分點`}，${r>=p.target?'達到':'還沒達到'}你設定的 ${pc(p.target)}</small>`:`目前成功機率 <b>${pc(r)}</b><small>拉動上面任何一條試試看</small>`;
+ $('tryA').disabled=$('tryX').disabled=!ch}
+// 一生資產：兩條路，今日幣值
+function life(){
+ const el=$('lifeC'),W=el.clientWidth;if(!routes||!W)return;const Ht=330,p=routes[0].p,n=p.end-p.age,L=62,Rr=14,T=30,B=30,d=routes.map(r=>Array.from(r.tr).slice(0,n+1).map((v,t)=>r.fail>=0&&t>r.fail?0:Math.max(0,v))),mx=Math.max(1e4,...d.flat())*1.06,X=i=>L+(W-L-Rr)*i/n,Y=v=>T+(Ht-T-B)*(1-v/mx),st=nice(mx);let g='';
+ for(let v=0;v<=mx;v+=st)g+=`<line x1="${L}" x2="${W-Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${v?w(v):0}</text>`;
+ const step=W>520&&n<=45?5:10;for(let a=Math.ceil(p.age/step)*step;a<=p.end;a+=step)g+=`<text x="${X(a-p.age)}" y="${Ht-8}" text-anchor="middle">${a} 歲</text>`;
+ const pt=a=>a.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ');g+='<g class="grow">';
+ [[0,"--l1",.16],[1,"--l2",.2]].forEach(([k,c,o])=>g+=`<polygon points="${X(0)},${Y(0)} ${pt(d[k])} ${X(n)},${Y(0)}" fill="var(${c})" opacity="${o}"/><polyline points="${pt(d[k])}" fill="none" stroke="var(${c})" stroke-width="2.5" stroke-linejoin="round"/>`);g+='</g>';
+ const R=p.ret-p.age;if(R>0){const x=X(R),f=x>W*.6;g+=`<line x1="${x}" x2="${x}" y1="${T-10}" y2="${Ht-B}" stroke="var(--ink)" stroke-dasharray="4 4"/><text class="lb" x="${x+(f?-8:8)}" y="${T-6}" text-anchor="${f?'end':'start'}">${p.ret} 歲退休</text>`}
+ routes.forEach((r,k)=>{if(r.fail<0)return;const x=X(Math.min(n,r.fail+1)),f=x>W*.45;g+=`<circle cx="${x}" cy="${Y(0)}" r="6" fill="var(--red)" stroke="var(--bg)" stroke-width="2"/><text class="lb" x="${x+(f?-2:2)}" y="${Y(0)-14-k*20}" text-anchor="${f?'end':'start'}">${p.age+r.fail} 歲用完</text>`});
+ g+=`<line id="lx" y1="${T}" y2="${Ht-B}" stroke="var(--mut)" visibility="hidden"/>`;el.innerHTML=g;
+ const base=`今日幣值，不含還沒領的勞退。這兩條線每年報酬都一樣，看不到股災；把股災算進去的是成功機率。`,mk=i=>{const c=$('lx');c.setAttribute('x1',X(i));c.setAttribute('x2',X(i));c.setAttribute('visibility','visible')},off=()=>{$('lx')?.setAttribute('visibility','hidden');tip()};let cur=Math.max(0,R);$('lifeR').textContent=base;
+ el.onpointermove=e=>{const i=Math.max(0,Math.min(n,Math.round((e.clientX-el.getBoundingClientRect().left-L)/(W-L-Rr)*n)));mk(i);tip(e,`${p.age+i} 歲\n假設都猜對：${w(d[0][i])}\n條件變差：${w(d[1][i])}`)};el.onpointerleave=off;
+ el.onkeydown=e=>{const v={ArrowLeft:-1,ArrowRight:1}[e.key];if(!v)return;e.preventDefault();cur=Math.max(0,Math.min(n,cur+v));mk(cur);$('lifeR').textContent=`${p.age+cur} 歲：假設都猜對 ${w(d[0][cur])}，條件變差 ${w(d[1][cur])}。`};el.onblur=()=>{off();$('lifeR').textContent=base}}
 function ledger(){
  if(!routes)return;const k=routes[sc],{p,lg,tr,fail}=k,st=stages(k),used={},mx=Math.max(1,...routes.flatMap(r=>stages(r).map(x=>r.lg[x.t].need/r.lg[x.t].cum))),m=v=>Math.round(v/1e4).toLocaleString();
  $('book').innerHTML=st.map(({t,to,ev},i)=>{
@@ -506,34 +586,36 @@ const needOf=(p,P,P0,tick)=>find((A,X)=>rate(p,X,A),0,5e8,p.target,P,P0,tick);
 // 計算狀態：舊數字先變灰，每一塊算完再恢復
 const fresh=(...a)=>a.forEach(i=>$(i).classList.remove('stale'));
 function busy(on){$('spin').hidden=!on;for(const b of['copy','keep','keep2'])$(b).disabled=on}
-async function go(){const id=++job;dirty=false;marks();store();busy(true);$('state').textContent='計算中';$('err').hidden=true;$('live').textContent='計算中';document.querySelectorAll('[data-c]').forEach(e=>e.classList.add('stale'));document.querySelectorAll('#pol .r').forEach(e=>e.classList.add('stale'));
- try{await calc(id);$('state').textContent='已更新';$('spin').hidden=true;$('live').textContent=`計算完成。${$('title').textContent}`}
- catch(e){if(e===STOP)return;console.error(e);last=null;routes=null;$('spin').hidden=true;$('state').textContent='計算失敗';$('live').textContent='';$('errP').textContent='計算中途出錯，畫面上變灰的數字是舊的，請不要使用。你可以重新計算，或復原上一步的修改。（'+(e?.message||e)+'）';$('undo2').disabled=!undo.length;$('err').hidden=false;$('err').scrollIntoView({block:'nearest'})}}
+async function go(){const id=++job;dirty=false;marks();store();busy(true);ST('計算中');$('err').hidden=true;$('live').textContent='計算中';document.querySelectorAll('[data-c]').forEach(e=>e.classList.add('stale'));document.querySelectorAll('#pol .r').forEach(e=>e.classList.add('stale'));
+ try{await calc(id);ST('已更新');$('spin').hidden=true;$('live').textContent=`計算完成。${$('title').textContent}`}
+ catch(e){if(e===STOP)return;console.error(e);last=null;routes=null;$('spin').hidden=true;ST('計算失敗');$('live').textContent='';$('errP').textContent='計算中途出錯，畫面上變灰的數字是舊的，請不要使用。你可以重新計算，或復原上一步的修改。（'+(e?.message||e)+'）';$('undo2').disabled=!undo.length;$('err').hidden=false;$('err').scrollIntoView({block:'nearest'})}}
 async function calc(id){
  const tick=async()=>{await wait();if(id!==job)throw STOP};await tick();
- const p=params(),T=p.end-p.age,P=makePaths(N,T),P0=P.slice(0,N0),tg=p.target;
- let n=0;const step=()=>{$('state').textContent=`計算中 ${++n}/9`};step();
+ const p=params(),T=p.end-p.age,P=lastP=makePaths(N,T),P0=P.slice(0,N0),tg=p.target;
+ let n=0;const step=()=>{ST(`計算中 ${++n}/9`)};step();
  const r=full(p,P);await tick();last={p,r,need:null};routes=[walk(p),walk(rough(p))];
  const ok=r.rate>=tg,yrs=p.ret-p.age,R=Math.max(0,yrs),when=p.ret>p.age?p.ret+' 歲':'現在',bd=r.band[R];let need=null,lo=null,hi=null,inv='',low=null,got=false;
  const sho=v=>v<tg&&pc(v)===pc(tg)?(Math.floor(v*1000)/10).toFixed(1)+'%':pc(v);
- $('have').textContent='約 '+about(r.ret);$('suc').textContent=sho(r.rate);fan();ledger();fresh('have','suc','fan','book');
+ $('have').textContent='約 '+about(r.ret);$('suc').textContent=sho(r.rate);fan();ledger();life();fresh('have','suc','fan','book','lifeC');tryInit();
+ const till=k=>routes[k].fail<0?`${p.end} 歲以後`:`${p.age+routes[k].fail} 歲`;$('k1').textContent=till(0);$('k1s').textContent=routes[1].fail<0?`條件變差時，也能用到 ${p.end} 歲`:`條件變差時，${p.age+routes[1].fail} 歲用完`;$('k2s').textContent=`照現在的存法，預計有 ${about(r.ret)}（中間值）`;$('k3').textContent=sho(r.rate);fresh('k1','k1s','k2s','k3');
  // 兩行用同一套標準：達標綠色，少 10 個百分點以內黃色，再低就紅色
  const tone=v=>v>=tg?['g',OK]:v>=tg-.10001?['a',WARN]:['r',WARN];let ltcN;
  const say=()=>{const li=(c,ic,t)=>`<li><span class="${c}">${ic}</span><span>${t}</span></li>`,[c1,i1]=tone(r.rate),[c2,i2]=low==null?[]:tone(low);
   $('say').innerHTML=li(c1,i1,`<b>假設都猜對時，成功機率 ${sho(r.rate)}</b>${bulb('suc')}，${ok?'已達到':r.rate>=tg-.03?'略低於':'還沒達到'}你設定的 ${pc(tg)}。${!ok&&need!=null&&r.ret>=need?`預計會有的 ${about(r.ret)}只是中位數，有一半機會比它少，所以就算比需要的 ${about(need)}多，還是不夠穩。`:r.failAge?`失敗的情況約在 ${Math.round(r.failAge)} 歲用完。`:''}`)+
   (low==null?'':li(c2,i2,`<b>條件變差時${low<r.rate-.005?'只剩':'是'} ${sho(low)}</b>${bulb('low')}，也就是投資每年少賺 1 個百分點、物價每年多漲 1 個百分點。`))+(inv?li('mut',COIN,inv):'')+
   li('mut',CARE,p.ltcY<=0||p.ltc<=0?'<b>沒有算長照費用</b>，真的需要時，錢會更快用完。':p.ltc<=p.ltcIns?'<b>長照費用由你填的保險理賠支付</b>，沒有另外準備。':`<b>已經算進 ${Math.round(p.ltcY)} 年長照</b>${bulb('ltc')}，${p.couple==1?'夫妻每人':''}每月 ${yuan(p.ltc)}。${ltcN===undefined||need==null?'':ltcN==null?'':`如果都不需要長照，需要的錢會從 ${about(need)}降到 ${about(ltcN)}。`}`)};
+ const verdict=()=>{$('verd').textContent=ok?low>=tg?'準備得很穩，條件變差也撐得住':'可以達標，但條件變差就不夠':r.rate>=tg-.03?"差一點就達標":"還有缺口，需要調整";$('k3t').innerHTML=`<i style="width:${r.rate*100}%;background:var(--${r.rate>=tg?'ok':r.rate>=tg-.10001?'gold':'red'})"></i><u style="left:${tg*100}%"></u>`;$('k3s').textContent=`目標 ${pc(tg)}。條件變差時${low<r.rate-.005?'只剩':'是'} ${sho(low)}`;fresh('verd','k3s')};
  const ruler=()=>{const top=Math.max(1,Math.min(bd[2],3*Math.max(bd[1],hi||need||0)),hi||need||0)*1.04,x=v=>Math.min(100,v/top*100),a=lo??need,b=hi??need;
   $('ruler').innerHTML=(got?`<div class="ru"><span>需要${bulb('need')}</span><div class="t">${need==null?'':`<i style="left:${x(a)}%;width:${x(b)-x(a)}%;background:var(--ink)"></i>`}</div><p>${need==null?'這組條件下，資產再多也達不到目標機率。':`<b>約 ${about(need)}</b>${R?`，換算成 ${p.ret} 歲那年的幣值約 ${about(need*Math.pow(1+p.inf+(p.polInfOn?p.polInf:0),yrs))}`:''}。${lo!=null&&hi!=null?`投資每年多賺 1 個百分點只要 ${about(lo)}，少賺 1 個百分點要 ${about(hi)}。`:''}`}</p></div>`:'')+
-  `<div class="ru"><span>預計會有${bulb('have')}</span><div class="t"><i style="left:${x(bd[0])}%;width:${x(bd[2])-x(bd[0])}%;background:var(--soft)"></i><u style="left:${x(r.ret)}%;background:var(--blue)"></u></div><p>${R?`<b>中位數 ${about(r.ret)}</b>，結果較差的 10% 低於 ${about(bd[0])}，較好的 10% 高於 ${about(bd[2])}。`:`<b>約 ${about(r.ret)}</b>，就是你現有的資產與預備金。`}${r.pen>0?`勞退約 ${about(r.pen)}另外算，不在這兩個數字裡，${p.penMode==1?'之後按月領':'領出後才加進來'}。`:''}</p></div>`};
+  `<div class="ru"><span>預計會有${bulb('have')}</span><div class="t"><i style="left:${x(bd[0])}%;width:${x(bd[2])-x(bd[0])}%;background:var(--soft)"></i><u style="left:${x(r.ret)}%;background:var(--brand)"></u></div><p>${R?`<b>中位數 ${about(r.ret)}</b>，結果較差的 10% 低於 ${about(bd[0])}，較好的 10% 高於 ${about(bd[2])}。`:`<b>約 ${about(r.ret)}</b>，就是你現有的資產與預備金。`}${r.pen>0?`勞退約 ${about(r.pen)}另外算，不在這兩個數字裡，${p.penMode==1?'之後按月領':'領出後才加進來'}。`:''}</p></div>`};
  const SC=[['照你的假設',{}],['報酬各高 1 個百分點',{rTw:p.rTw+.01,rUs:p.rUs+.01}],['報酬各低 1 個百分點',{rTw:p.rTw-.01,rUs:p.rUs-.01}],['通膨高 1 個百分點',{inf:p.inf+.01}]];
  if(p.ltcY>0&&p.ltc>p.ltcIns)SC.push(['不計長照費用',{ltcY:0}]);
  SC.push(['條件變差：報酬各低 1 點，通膨高 1 點',rough(p)]);
  const out=SC.map(()=>[]),L=SC.length-1,draw=()=>{$('sens').innerHTML='<tr><th>情況</th><th>需要</th><th>成功機率</th></tr>'+SC.map((x,i)=>`<tr class="${i?'':'on'}"><td class="w">${x[0]}</td><td>${out[i].length<2?'計算中':out[i][1]==null?'無法達成':about(out[i][1])}</td><td>${out[i].length?pc(out[i][0]):''}</td></tr>`).join('')};
  // 壞消息先算，和主要機率一起出現
- low=rate(rough(p),P);out[L]=[low];$('low').textContent=pc(low);out[0]=[r.rate];say();$('low').textContent=sho(low);table();ruler();draw();fresh('low','say','ruler','sens');await tick();step();
+ low=rate(rough(p),P);out[L]=[low];$('low').textContent=pc(low);out[0]=[r.rate];say();$('low').textContent=sho(low);verdict();table();ruler();draw();fresh('low','say','ruler','sens');await tick();step();
  need=await needOf(p,P,P0,tick);got=true;last={p,r,need};out[0]=[r.rate,need];
- $('need').textContent=need==null?'無法達成':'約 '+about(need);fresh('need');table();fan();ruler();say();draw();step();
+ $('need').textContent=need==null?'無法達成':'約 '+about(need);$('k2').textContent=$('need').textContent;fresh('need','k2');table();fan();ruler();say();draw();step();
  for(const i of[1,2]){const q={...p,...SC[i][1]};out[i]=[rate(q,P),await needOf(q,P,P0,tick)];draw()}
  lo=out[1][1];hi=out[2][1];
  $('title').textContent=need==null?'這組條件很難達到目標機率':`${when}退休，大約需要 ${lo==null?about(need):hi==null?about(lo)+'以上':about(lo)+'到 '+about(hi)}`;fresh('title');ruler();step();
@@ -544,7 +626,11 @@ async function calc(id){
  const sv=p.ret>p.age?await find((x,X)=>rate({...p,save:x},X),0,1e6,tg,P,P0,tick):null,up=Math.ceil((sv??0)/500)*500;
  const setInv=()=>inv=(need==null?'即使資產再多，仍有太多情境失敗。請先降低目標機率或支出。':gap>0?`退休時大約差 ${about(gap)}。`:'')+(p.ret<=p.age?'':`<b>要達標，每月至少投資：猜對時${amt(sv)}，條件變差時${badSv===undefined?'計算中':amt(badSv)}</b>。你填的是 ${yuan(p.save)}。`);
  const amt=v=>v==null?'超過 100 萬元':v===0||Math.ceil(v/500)===0?'不用再投資':'約 '+yuan(Math.ceil(v/500)*500);let badSv;setInv();say();busy(false);$('spin').hidden=false;step();
- if(p.ret>p.age){const q=rough(p);badSv=await find((x,X)=>rate({...q,save:x},X),0,1e6,tg,P,P0,tick);setInv();say()}step();
+ if(p.ret>p.age){const q=rough(p);badSv=await find((x,X)=>rate({...q,save:x},X),0,1e6,tg,P,P0,tick);setInv();say()}
+ {const old=p.ret<=p.age,put=(i,n,v,t)=>{$(i+'n').textContent=n;$(i).textContent=v;$(i+'s').textContent=t;fresh(i,i+'s')};$('k5w').hidden=$('orT').hidden=false;$('orT').textContent=ok?'':'或';
+  if(!old)put('k4',ok?'每月最少投資':'想達標，每月總共投資',amt(sv),sv==null?'只靠多投資很難達標':up>p.save?`比現在多 ${yuan(up-p.save)}`:`你填的是 ${yuan(p.save)}`);
+  if(ok){if(old)$('k5w').hidden=$('orT').hidden=true;else put('k5','條件變差也想達標，每月投資',amt(badSv),badSv==null?'只靠多投資很難達標':Math.ceil(badSv/500)*500>p.save?`比現在多 ${yuan(Math.ceil(badSv/500)*500-p.save)}`:'現在的金額就夠了')}
+  else{const lump=need==null?null:await find((x,X)=>rate({...p,assets:p.assets+x},X),0,5e8,tg,P,P0,tick);put('k5','現在一次多投入',lump==null?'很難達標':'約 '+about(lump),lump==null?'請先降低支出或目標':'其他條件都不變')}}step();
  for(let i=3;i<=L;i++){const q={...p,...SC[i][1]};out[i]=[i===L?low:rate(q,P),await needOf(q,P,P0,tick)];draw();if(i===4&&L===5){ltcN=out[4][1];say()}}
  step();
  $('gapT').textContent=ok?'可以調整的空間':'怎麼補上差距';$('gapP').textContent=`每種做法各自單獨調整，都以 ${pc(tg)} 成功機率為準。除了寫明「條件變差時」的那列，都假設報酬與通膨猜對。`;
@@ -553,7 +639,7 @@ async function calc(id){
  $('lev').innerHTML='<tr><th>只改這一項</th><th>可以到</th><th>和現在比</th></tr>'+[['最早退休年齡',ra==null?'80 歲前達不到':ra+' 歲',ra==null?'需搭配其他做法':ra<p.ret?`早 ${p.ret-ra} 年`:ra>p.ret?`晚 ${ra-p.ret} 年`:'相同'],
  ['每月至少投資',p.ret<=p.age?'已退休':sv==null?'超過 100 萬元':'約 '+yuan(up),p.ret<=p.age||sv==null?'':up>p.save?`多 ${yuan(up-p.save)}`:up<p.save?`少 ${yuan(p.save-up)}`:'相同'],
  ...(p.ret>p.age?[['條件變差時每月至少投資',amt(badSv),badSv==null?'':Math.ceil(badSv/500)*500>p.save?`多 ${yuan(Math.ceil(badSv/500)*500-p.save)}`:`少 ${yuan(p.save-Math.ceil(badSv/500)*500)}`]]:[]),
- ['退休後每月最多花',sp==null?'無法達成':'約 '+yuan(dn),sp==null?'降到 0 仍不足':dn<p.spend?`少 ${yuan(p.spend-dn)}`:dn>p.spend?`多 ${yuan(dn-p.spend)}`:'相同']].map(x=>`<tr><td class="w">${x[0]}</td><td><b>${x[1]}</b></td><td>${x[2]}</td></tr>`).join('');fresh('lev');step();
+ ['退休後每月最多花',sp==null?'無法達成':'約 '+yuan(dn),sp==null?'降到 0 仍不足':dn<p.spend?`少 ${yuan(p.spend-dn)}`:dn>p.spend?`多 ${yuan(dn-p.spend)}`:'相同']].map(x=>`<tr><td class="w">${x[0]}</td><td><b>${x[1]}</b></td><td>${x[2]}</td></tr>`).join('');fresh('lev');if(p.ret<=p.age){$('k4n').textContent='想達標，每月最多花';$('k4').textContent=sp==null?'無法達成':'約 '+yuan(dn);$('k4s').textContent=`你填的是 ${yuan(p.spend)}`;fresh('k4','k4s')}step();
  // 現金比例
  const rows=[];for(const c of[0,.1,.2,.3,.4,.5]){await tick();const a=full({...p,cash:c,strat:1},P);await tick();rows.push({c,a,b:c?rate({...p,cash:c,strat:0},P):a.rate})}
  const best=Math.max(...rows.map(x=>x.a.rate)),near=rows.filter(x=>x.a.rate>=best-.0101),l0=near[0],h0=near[near.length-1],f0=rows[0].b,f5=rows[5].b;
@@ -564,17 +650,20 @@ async function calc(id){
  $('rep').innerHTML=RP.map(([n,x])=>{const a=x.fail<0?p.end:p.age+x.fail;return`<div class="hb"><span>${n}</span><div class="t"><i style="width:${Math.max(1,(a-p.ret)/(p.end-p.ret)*100)}%;${x.fail<0?'':'background:var(--red)'}"></i></div><b>${x.fail<0?'撐得住':a+' 歲'}</b></div>`}).join('')+`<p class="sm mut" style="margin:6px 0 0">長條從 ${p.ret} 歲畫到 ${p.end} 歲；紅色標出錢用完的年齡。</p>`;
  fresh('crP','cashT','rep','repS');step();
  const off=Object.fromEntries(POL.map(x=>[x[0],0])),b0=rate({...p,...off},P),ds=[];
- for(const x of POL){await tick();const v=rate({...p,...off,[x[0]]:1},P),d=(v-b0)*100;f1=pc(b0)===pc(v)&&Math.abs(d)>=.5?q=>(q*100).toFixed(1)+'%':pc;ds.push([d,x[1],f1(b0),f1(v)]);$(x[0]+'R').innerHTML=`<span><b>${f1(b0)} 變 ${f1(v)}</b><br><span class="mut">${Math.abs(d)>=.5?`${d>0?'增加':'減少'} ${Math.abs(d).toFixed(1)} 個百分點`:'幾乎沒有影響'}</span></span><span class="pb" aria-hidden="true"><i style="width:${Math.min(b0,v)*100}%;background:var(--blue)"></i>${d<-.05?`<i style="width:${-d}%" class="gap"></i>`:''}</span>`;fresh(x[0]+'R')}
+ for(const x of POL){await tick();const v=rate({...p,...off,[x[0]]:1},P),d=(v-b0)*100;f1=pc(b0)===pc(v)&&Math.abs(d)>=.5?q=>(q*100).toFixed(1)+'%':pc;ds.push([d,x[1],f1(b0),f1(v)]);$(x[0]+'R').innerHTML=`<span><b>${f1(b0)} 變 ${f1(v)}</b><br><span class="mut">${Math.abs(d)>=.5?`${d>0?'增加':'減少'} ${Math.abs(d).toFixed(1)} 個百分點`:'幾乎沒有影響'}</span></span><span class="pb" aria-hidden="true"><i style="width:${Math.min(b0,v)*100}%;background:var(--brand)"></i>${d<-.05?`<i style="width:${-d}%" class="gap"></i>`:''}</span>`;fresh(x[0]+'R')}
  const m=ds.sort((a,b)=>a[0]-b[0])[0];$('polM').textContent=m[0]>-.5?'這幾項單獨發生時，成功機率都幾乎不變。':`影響最大的是「${m[1]}」：成功機率從 ${m[2]} 降到 ${m[3]}。`;fresh('polM');
 }
 const set=(o,sn)=>{undo.push(past());if(sn)seen=new Set(sn);Object.assign(S,o);show();go()};
 const PRE={low:{rTw:5,rUs:6,rPen:3},mid:{rTw:7,rUs:8,rPen:4.5},hist:{rTw:9.8,rUs:11.5,rPen:7.9}};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTerm(true)});
 document.addEventListener('click',e=>{const tp=e.target.closest('.tp');if(tp){e.preventDefault();openTerm(tp);return}if(e.target.closest('#termX')){closeTerm(true);return}if(!e.target.closest('#term'))closeTerm();
- const nx=()=>{const k=pending()[0];if(k){$(k).focus();$(k).select?.()}};
- if(e.target.closest('#fill')){$('cond').open=true;nx();return}
- const xb=e.target.closest('[data-ex],[data-rest]');if(xb){e.preventDefault();const d=xb.dataset,ks=d.ex?[d.ex]:pending().filter(k=>G[d.rest][2].some(f=>f[0]===k));undo.push(past());ks.forEach(k=>seen.add(k));store();marks();const q=pending()[0];if(q)document.querySelector(`[data-ex="${q}"]`).focus();else (document.querySelector('[data-go]:not([hidden])')||$('t-overview')).focus({preventScroll:true});return}
- if(e.target.closest('[data-go]')){go();if(innerWidth<941){$('cond').open=false;$('title').scrollIntoView({block:'start'})}$('t-overview').focus({preventScroll:true});return}
+ const sb=e.target.closest('[data-step]');if(sb){e.preventDefault();goTab('overview');view('ask',+sb.dataset.step);return}
+ if(e.target.closest('#fill')){const k=pending()[0];view('ask',Math.max(0,G.findIndex(g=>g[2].some(f=>f[0]===k))));return}
+ if(e.target.closest('#next')){next();return}
+ if(e.target.closest('#prev')){view('ask',stp-1);return}
+ if(e.target.closest('#peek')){view('result');return}
+ if(e.target.closest('#tryX')){tryInit();return}
+ if(e.target.closest('#tryA')){const v=tv(),o={};for(const[k]of TRY)if(Math.abs(v[k]-last.p[k])>=(+$('y-'+k).step||1))o[k]=v[k];set(o,[...seen,...Object.keys(o)]);$('msg').textContent='已套用，可在完整條件按復原上一步。';$('verd').focus({preventScroll:true});scrollTo({top:0});return}
  const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();goTab(a.hash.slice(1),true);closeTerm();if(a.dataset.open){const d=document.querySelector(`#g [data-g="${a.dataset.open}"]`);d.open=true;d.scrollIntoView({block:'start'});d.querySelector('summary').focus({preventScroll:true})}return}
  const rw=e.target.closest('#book .pr:not(.end)');if(rw){const x=rw.querySelector('button'),k=+x.dataset.row,on=!opened.has(k);on?opened.add(k):opened.delete(k);x.setAttribute('aria-expanded',on);rw.nextElementSibling.hidden=!on;$('all').textContent=[...$('book').querySelectorAll('[data-row]')].every(q=>opened.has(+q.dataset.row))?'全部收合':'全部展開';return}
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
@@ -599,15 +688,19 @@ const SRC=[['勞動基金績效','https://havocfuture.tw/labor-pension-fund-trac
 build();
 $('tabs').addEventListener('keydown',e=>{const i=TABS.findIndex(t=>$(t[0]).hidden===false),n=TABS.length,j={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];if(j===undefined)return;e.preventDefault();goTab(TABS[j][0],true)});
 addEventListener('hashchange',()=>tab(location.hash.slice(1)));
-const mq=matchMedia('(min-width:941px)'),fold=()=>{$('cond').open=mq.matches};mq.addEventListener('change',fold);fold();
-$('q').addEventListener('focusout',e=>{if(dirty&&!$('q').contains(e.relatedTarget)&&!$('term').contains(e.relatedTarget)&&document.hasFocus())setTimeout(()=>{if(dirty&&!$('q').contains(document.activeElement))go()},150)});
-document.addEventListener('click',e=>{if(dirty&&!e.target.closest('#q,#term,#demo'))go()});
+
+$('q').addEventListener('focusout',e=>{if(dirty&&!$('ask').contains(e.relatedTarget)&&!$('term').contains(e.relatedTarget)&&document.hasFocus())setTimeout(()=>{if(dirty&&!$('ask').contains(document.activeElement)&&document.activeElement!==document.body)go()},150)});
+document.addEventListener('click',e=>{if(dirty&&!e.target.closest('#ask,#term'))go()});
 $('g').addEventListener('toggle',()=>{$('gAll').textContent=[...document.querySelectorAll('#g details')].every(x=>x.open)?'全部收合':'全部展開'},true);
 $('tq').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let n=0;for(const d of document.querySelectorAll('#terms details')){let m=0;for(const x of d.querySelectorAll('dl>div')){const hit=!q||x.textContent.toLowerCase().includes(q);x.hidden=!hit;m+=hit}d.hidden=!m;d.open=!!q&&m>0;n+=m}$('tNo').hidden=!q;$('tNo').textContent=n?`找到 ${n} 個名詞。`:'找不到這個名詞，換個說法試試。'});
-$('q').addEventListener('input',()=>{for(const b of document.querySelectorAll('[data-go]'))b.hidden=false});
-$('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.target.blur()}});
-const start=d=>{try{load(JSON.parse(localStorage.getItem(KEY)))}catch{}load(d);show();table();tab(location.hash.slice(1));go()};
-const roF=new ResizeObserver(()=>{fan();hist()});roF.observe($('fan'));roF.observe($('hist'));
+
+// 一開始重打就收起錯誤說明，避免離開欄位時版面跳動、按鈕沒按到
+$('q').addEventListener('input',e=>e.target.closest('label')?.querySelector('.er:not([id])')?.remove());
+// Enter 跳到下一格，最後一格跳到「下一步」
+$('q').addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.matches('.in input'))return;const a=[...document.querySelectorAll('.stp:not([hidden]) :is(.in input,select)')].filter(x=>x.offsetParent),n=a[a.indexOf(e.target)+1];(n||$('next')).focus();n?.select?.();e.preventDefault()});
+$('result').addEventListener('animationend',()=>$('result').classList.remove('intro'));
+const start=d=>{try{load(JSON.parse(localStorage.getItem(KEY)))}catch{}load(d);show();table();view(pending().length?'ask':'result',0,false);tab(location.hash.slice(1));go()};
+const roF=new ResizeObserver(()=>{fan();hist();life()});roF.observe($('fan'));roF.observe($('hist'));roF.observe($('lifeC'));
 self.claude?.hot?.ready?self.claude.hot.ready(start):start(self.claude?.hot?.data??{});
 }
 </script></body></html>
